@@ -1,0 +1,2374 @@
+<!doctype html>
+<html lang="en" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Hustle Hub - Discover AI Tools &amp; Earn Online</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="/_sdk/data_sdk.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            heading: ['Space Grotesk', 'sans-serif'],
+            body: ['Inter', 'sans-serif']
+          },
+          colors: {
+            primary: {
+              50: '#f0f9ff',
+              100: '#e0f2fe',
+              200: '#bae6fd',
+              300: '#7dd3fc',
+              400: '#38bdf8',
+              500: '#0ea5e9',
+              600: '#0284c7',
+              700: '#0369a1',
+              800: '#075985',
+              900: '#0c4a6e'
+            },
+            accent: {
+              400: '#a78bfa',
+              500: '#8b5cf6',
+              600: '#7c3aed'
+            },
+            surface: {
+              50: '#f8fafc',
+              100: '#f1f5f9',
+              200: '#e2e8f0',
+              800: '#1e293b',
+              900: '#0f172a',
+              950: '#020617'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * { scroll-behavior: smooth; }
+    .gradient-text {
+      background: linear-gradient(135deg, #0ea5e9 0%, #8b5cf6 50%, #ec4899 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .card-hover {
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .card-hover:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.25);
+    }
+    .glow-effect {
+      box-shadow: 0 0 40px rgba(14, 165, 233, 0.15);
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    .float-animation {
+      animation: float 6s ease-in-out infinite;
+    }
+    @keyframes pulse-glow {
+      0%, 100% { box-shadow: 0 0 20px rgba(139, 92, 246, 0.3); }
+      50% { box-shadow: 0 0 40px rgba(139, 92, 246, 0.6); }
+    }
+    .pulse-glow {
+      animation: pulse-glow 2s ease-in-out infinite;
+    }
+    @keyframes slide-up {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .slide-up {
+      animation: slide-up 0.5s ease-out forwards;
+    }
+    .stagger-1 { animation-delay: 0.1s; }
+    .stagger-2 { animation-delay: 0.2s; }
+    .stagger-3 { animation-delay: 0.3s; }
+    .stagger-4 { animation-delay: 0.4s; }
+    .bg-mesh {
+      background-image: 
+        radial-gradient(at 40% 20%, rgba(14, 165, 233, 0.1) 0px, transparent 50%),
+        radial-gradient(at 80% 0%, rgba(139, 92, 246, 0.1) 0px, transparent 50%),
+        radial-gradient(at 0% 50%, rgba(236, 72, 153, 0.05) 0px, transparent 50%);
+    }
+    .dark .bg-mesh {
+      background-image: 
+        radial-gradient(at 40% 20%, rgba(14, 165, 233, 0.15) 0px, transparent 50%),
+        radial-gradient(at 80% 0%, rgba(139, 92, 246, 0.15) 0px, transparent 50%),
+        radial-gradient(at 0% 50%, rgba(236, 72, 153, 0.1) 0px, transparent 50%);
+    }
+    .scrollbar-thin::-webkit-scrollbar { width: 6px; height: 6px; }
+    .scrollbar-thin::-webkit-scrollbar-track { background: transparent; }
+    .scrollbar-thin::-webkit-scrollbar-thumb { background: #475569; border-radius: 3px; }
+    .scrollbar-thin::-webkit-scrollbar-thumb:hover { background: #64748b; }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+ </head>
+ <body class="h-full bg-surface-50 dark:bg-surface-950 font-body text-slate-800 dark:text-slate-200 transition-colors duration-300">
+  <div id="app" class="h-full overflow-auto scrollbar-thin"><!-- Navigation -->
+   <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 bg-white/80 dark:bg-surface-900/80 backdrop-blur-xl border-b border-slate-200/50 dark:border-slate-700/50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="flex items-center justify-between h-16">
+      <div class="flex items-center gap-2 cursor-pointer" onclick="navigateTo('home')">
+       <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-primary-500 to-accent-500 flex items-center justify-center">
+        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+        </svg>
+       </div><span class="font-heading font-bold text-xl">AI Hustle Hub</span>
+      </div>
+      <div class="hidden md:flex items-center gap-1"><button onclick="navigateTo('home')" class="nav-link px-4 py-2 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">Home</button> <button onclick="navigateTo('directory')" class="nav-link px-4 py-2 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">AI Tools</button> <button onclick="navigateTo('compare')" class="nav-link px-4 py-2 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">Compare</button> <button onclick="navigateTo('hustles')" class="nav-link px-4 py-2 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">Side Hustles</button> <button onclick="navigateTo('learning')" class="nav-link px-4 py-2 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">Learn</button> <button onclick="navigateTo('bookmarks')" class="nav-link px-4 py-2 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors flex items-center gap-1">
+        <svg class="w-4 h-4" fill="currentColor" viewbox="0 0 24 24">
+         <path d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
+        </svg><span id="bookmark-count" class="bg-accent-500 text-white text-xs px-1.5 py-0.5 rounded-full">0</span> </button>
+      </div>
+      <div class="flex items-center gap-2"><button onclick="toggleDarkMode()" class="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+        <svg id="theme-icon-light" class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+        </svg>
+        <svg id="theme-icon-dark" class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+        </svg></button> <button onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+        </svg></button>
+      </div>
+     </div>
+    </div><!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white dark:bg-surface-900 border-t border-slate-200 dark:border-slate-700">
+     <div class="px-4 py-3 space-y-1"><button onclick="navigateTo('home'); toggleMobileMenu()" class="w-full text-left px-4 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">Home</button> <button onclick="navigateTo('directory'); toggleMobileMenu()" class="w-full text-left px-4 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">AI Tools</button> <button onclick="navigateTo('compare'); toggleMobileMenu()" class="w-full text-left px-4 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">Compare</button> <button onclick="navigateTo('hustles'); toggleMobileMenu()" class="w-full text-left px-4 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">Side Hustles</button> <button onclick="navigateTo('learning'); toggleMobileMenu()" class="w-full text-left px-4 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">Learn</button> <button onclick="navigateTo('bookmarks'); toggleMobileMenu()" class="w-full text-left px-4 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">Bookmarks</button>
+     </div>
+    </div>
+   </nav><!-- Main Content Container -->
+   <main id="main-content" class="pt-16"><!-- HOME PAGE -->
+    <section id="page-home" class="page-section"><!-- Hero Section -->
+     <div class="relative overflow-hidden bg-mesh min-h-[600px] flex items-center">
+      <div class="absolute inset-0 overflow-hidden">
+       <div class="absolute -top-40 -right-40 w-80 h-80 bg-primary-500/20 rounded-full blur-3xl float-animation"></div>
+       <div class="absolute -bottom-40 -left-40 w-80 h-80 bg-accent-500/20 rounded-full blur-3xl float-animation" style="animation-delay: -3s;"></div>
+      </div>
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+       <div class="text-center max-w-4xl mx-auto">
+        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary-500/10 dark:bg-primary-500/20 text-primary-600 dark:text-primary-400 text-sm font-medium mb-6 slide-up"><span class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span> 500+ AI Tools | 50+ Earning Methods
+        </div>
+        <h1 id="hero-title" class="font-heading text-4xl sm:text-5xl lg:text-6xl font-bold mb-6 slide-up stagger-1"><span class="gradient-text">Discover AI Tools</span> <br><span class="text-slate-900 dark:text-white">That Help You Work Faster &amp; Earn Online</span></h1>
+        <p id="hero-subtitle" class="text-lg sm:text-xl text-slate-600 dark:text-slate-400 mb-8 max-w-2xl mx-auto slide-up stagger-2">Explore powerful AI tools, learn how they work, and discover real ways to earn money using them. Perfect for students, freelancers, and entrepreneurs.</p><!-- Search Bar -->
+        <div class="max-w-2xl mx-auto mb-8 slide-up stagger-3">
+         <div class="relative"><input type="text" id="hero-search" placeholder="Search AI tools... (e.g., ChatGPT, Midjourney, Canva AI)" class="w-full px-6 py-4 pl-14 rounded-2xl bg-white dark:bg-surface-800 border border-slate-200 dark:border-slate-700 
+                    focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none text-lg shadow-lg shadow-slate-200/50 dark:shadow-none" oninput="handleHeroSearch(this.value)">
+          <svg class="absolute left-5 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+         </div>
+        </div><!-- CTA Buttons -->
+        <div class="flex flex-wrap justify-center gap-4 slide-up stagger-4"><button onclick="navigateTo('directory')" class="px-8 py-4 bg-gradient-to-r from-primary-500 to-primary-600 hover:from-primary-600 hover:to-primary-700 text-white font-semibold rounded-xl shadow-lg shadow-primary-500/30 hover:shadow-primary-500/50 transition-all duration-300 flex items-center gap-2">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+          </svg> Explore AI Tools </button> <button onclick="navigateTo('hustles')" class="px-8 py-4 bg-gradient-to-r from-accent-500 to-pink-500 hover:from-accent-600 hover:to-pink-600 text-white font-semibold rounded-xl shadow-lg shadow-accent-500/30 hover:shadow-accent-500/50 transition-all duration-300 flex items-center gap-2">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg> Start Earning With AI </button> <button onclick="navigateTo('learning')" class="px-8 py-4 bg-white dark:bg-surface-800 text-slate-700 dark:text-slate-200 font-semibold rounded-xl border border-slate-200 dark:border-slate-700 hover:border-primary-500 dark:hover:border-primary-500 transition-all duration-300 flex items-center gap-2">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg> Start Learning AI </button>
+        </div>
+       </div>
+      </div>
+     </div><!-- Stats Section -->
+     <div class="bg-white dark:bg-surface-900 border-y border-slate-200 dark:border-slate-800">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+       <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+        <div class="text-center">
+         <div class="text-3xl sm:text-4xl font-bold gradient-text mb-2">
+          500+
+         </div>
+         <div class="text-slate-600 dark:text-slate-400">
+          AI Tools
+         </div>
+        </div>
+        <div class="text-center">
+         <div class="text-3xl sm:text-4xl font-bold gradient-text mb-2">
+          50+
+         </div>
+         <div class="text-slate-600 dark:text-slate-400">
+          Earning Methods
+         </div>
+        </div>
+        <div class="text-center">
+         <div class="text-3xl sm:text-4xl font-bold gradient-text mb-2">
+          15+
+         </div>
+         <div class="text-slate-600 dark:text-slate-400">
+          Categories
+         </div>
+        </div>
+        <div class="text-center">
+         <div class="text-3xl sm:text-4xl font-bold gradient-text mb-2">
+          Free
+         </div>
+         <div class="text-slate-600 dark:text-slate-400">
+          Forever
+         </div>
+        </div>
+       </div>
+      </div>
+     </div><!-- Categories Section -->
+     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <div class="text-center mb-12">
+       <h2 class="font-heading text-3xl sm:text-4xl font-bold mb-4">Explore AI Tool Categories</h2>
+       <p class="text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">Find the perfect AI tool for your needs across various categories</p>
+      </div>
+      <div id="categories-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4"><!-- Categories will be rendered here -->
+      </div>
+     </div><!-- Featured Tools Section -->
+     <div class="bg-slate-50 dark:bg-surface-900/50 py-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+       <div class="flex items-center justify-between mb-8">
+        <div>
+         <h2 class="font-heading text-3xl font-bold mb-2">Featured AI Tools</h2>
+         <p class="text-slate-600 dark:text-slate-400">Top-rated tools handpicked by our team</p>
+        </div><button onclick="navigateTo('directory')" class="hidden sm:flex items-center gap-2 text-primary-500 hover:text-primary-600 font-medium"> View All 
+         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+         </svg></button>
+       </div>
+       <div id="featured-tools-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6"><!-- Featured tools will be rendered here -->
+       </div>
+      </div>
+     </div><!-- Trending Tools Section -->
+     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <div class="flex items-center justify-between mb-8">
+       <div>
+        <h2 class="font-heading text-3xl font-bold mb-2">🔥 Trending Right Now</h2>
+        <p class="text-slate-600 dark:text-slate-400">Most popular tools this week</p>
+       </div>
+      </div>
+      <div id="trending-tools-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"><!-- Trending tools will be rendered here -->
+      </div>
+     </div><!-- Quick Earning Ideas Section -->
+     <div class="bg-gradient-to-r from-primary-500 to-accent-500 py-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+       <div class="text-center text-white mb-12">
+        <h2 class="font-heading text-3xl sm:text-4xl font-bold mb-4">Start Earning With AI Today</h2>
+        <p class="text-white/80 max-w-2xl mx-auto">Real ways to make money using AI tools - no experience required</p>
+       </div>
+       <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-6 border border-white/20 hover:bg-white/20 transition-colors cursor-pointer" onclick="navigateTo('hustles')">
+         <div class="text-4xl mb-4">
+          ✍️
+         </div>
+         <h3 class="font-heading font-bold text-lg text-white mb-2">AI Content Writing</h3>
+         <p class="text-white/70 text-sm">Earn $500-$5000/month writing with AI</p>
+        </div>
+        <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-6 border border-white/20 hover:bg-white/20 transition-colors cursor-pointer" onclick="navigateTo('hustles')">
+         <div class="text-4xl mb-4">
+          🎬
+         </div>
+         <h3 class="font-heading font-bold text-lg text-white mb-2">AI Video Creation</h3>
+         <p class="text-white/70 text-sm">Create faceless YouTube channels</p>
+        </div>
+        <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-6 border border-white/20 hover:bg-white/20 transition-colors cursor-pointer" onclick="navigateTo('hustles')">
+         <div class="text-4xl mb-4">
+          🎨
+         </div>
+         <h3 class="font-heading font-bold text-lg text-white mb-2">AI Design Services</h3>
+         <p class="text-white/70 text-sm">Sell logos, graphics &amp; artwork</p>
+        </div>
+        <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-6 border border-white/20 hover:bg-white/20 transition-colors cursor-pointer" onclick="navigateTo('hustles')">
+         <div class="text-4xl mb-4">
+          🤖
+         </div>
+         <h3 class="font-heading font-bold text-lg text-white mb-2">AI Automation</h3>
+         <p class="text-white/70 text-sm">Offer automation services</p>
+        </div>
+       </div>
+      </div>
+     </div>
+    </section><!-- DIRECTORY PAGE -->
+    <section id="page-directory" class="page-section hidden">
+     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12"><!-- Header -->
+      <div class="text-center mb-12">
+       <h1 class="font-heading text-4xl font-bold mb-4">AI Tools Directory</h1>
+       <p class="text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">Discover and compare 500+ AI tools across all categories</p>
+      </div><!-- Search and Filters -->
+      <div class="bg-white dark:bg-surface-800 rounded-2xl p-6 mb-8 shadow-lg shadow-slate-200/50 dark:shadow-none border border-slate-200 dark:border-slate-700">
+       <div class="flex flex-col lg:flex-row gap-4"><!-- Search -->
+        <div class="flex-1 relative"><input type="text" id="directory-search" placeholder="Search AI tools..." class="w-full px-4 py-3 pl-12 rounded-xl bg-slate-50 dark:bg-surface-900 border border-slate-200 dark:border-slate-700 
+                  focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none" oninput="filterTools()">
+         <svg class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+         </svg>
+        </div><!-- Category Filter --> <select id="category-filter" onchange="filterTools()" class="px-4 py-3 rounded-xl bg-slate-50 dark:bg-surface-900 border border-slate-200 dark:border-slate-700 focus:ring-2 focus:ring-primary-500 outline-none"> <option value="">All Categories</option> </select> <!-- Pricing Filter --> <select id="pricing-filter" onchange="filterTools()" class="px-4 py-3 rounded-xl bg-slate-50 dark:bg-surface-900 border border-slate-200 dark:border-slate-700 focus:ring-2 focus:ring-primary-500 outline-none"> <option value="">All Pricing</option> <option value="free">Free</option> <option value="freemium">Freemium</option> <option value="paid">Paid</option> </select>
+       </div><!-- Quick Filters -->
+       <div class="flex flex-wrap gap-2 mt-4"><button onclick="setQuickFilter('beginner')" class="quick-filter px-4 py-2 rounded-full text-sm font-medium bg-slate-100 dark:bg-slate-800 hover:bg-primary-100 dark:hover:bg-primary-900/30 hover:text-primary-600 dark:hover:text-primary-400 transition-colors"> 👶 Beginner Friendly </button> <button onclick="setQuickFilter('freelancing')" class="quick-filter px-4 py-2 rounded-full text-sm font-medium bg-slate-100 dark:bg-slate-800 hover:bg-primary-100 dark:hover:bg-primary-900/30 hover:text-primary-600 dark:hover:text-primary-400 transition-colors"> 💼 Freelancing </button> <button onclick="setQuickFilter('content')" class="quick-filter px-4 py-2 rounded-full text-sm font-medium bg-slate-100 dark:bg-slate-800 hover:bg-primary-100 dark:hover:bg-primary-900/30 hover:text-primary-600 dark:hover:text-primary-400 transition-colors"> 📝 Content Creation </button> <button onclick="setQuickFilter('automation')" class="quick-filter px-4 py-2 rounded-full text-sm font-medium bg-slate-100 dark:bg-slate-800 hover:bg-primary-100 dark:hover:bg-primary-900/30 hover:text-primary-600 dark:hover:text-primary-400 transition-colors"> ⚡ Automation </button> <button onclick="setQuickFilter('free')" class="quick-filter px-4 py-2 rounded-full text-sm font-medium bg-slate-100 dark:bg-slate-800 hover:bg-primary-100 dark:hover:bg-primary-900/30 hover:text-primary-600 dark:hover:text-primary-400 transition-colors"> 🆓 Free Tools </button>
+       </div>
+      </div><!-- Results Count -->
+      <div class="flex items-center justify-between mb-6">
+       <p id="results-count" class="text-slate-600 dark:text-slate-400"></p>
+       <div class="flex items-center gap-2"><button onclick="setViewMode('grid')" id="view-grid" class="p-2 rounded-lg bg-primary-100 dark:bg-primary-900/30 text-primary-600 dark:text-primary-400">
+         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+         </svg></button> <button onclick="setViewMode('list')" id="view-list" class="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500">
+         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+         </svg></button>
+       </div>
+      </div><!-- Tools Grid -->
+      <div id="tools-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"><!-- Tools will be rendered here -->
+      </div><!-- Load More -->
+      <div class="text-center mt-12"><button onclick="loadMoreTools()" id="load-more-btn" class="px-8 py-3 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 rounded-xl font-medium transition-colors"> Load More Tools </button>
+      </div>
+     </div>
+    </section><!-- TOOL DETAIL PAGE -->
+    <section id="page-tool-detail" class="page-section hidden">
+     <div id="tool-detail-content"><!-- Tool detail will be rendered here -->
+     </div>
+    </section><!-- COMPARE PAGE -->
+    <section id="page-compare" class="page-section hidden">
+     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="text-center mb-12">
+       <h1 class="font-heading text-4xl font-bold mb-4">Compare AI Tools</h1>
+       <p class="text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">Side-by-side comparison to help you choose the right tool</p>
+      </div><!-- Tool Selection -->
+      <div class="bg-white dark:bg-surface-800 rounded-2xl p-6 mb-8 shadow-lg border border-slate-200 dark:border-slate-700">
+       <div class="grid md:grid-cols-2 gap-6">
+        <div><label class="block text-sm font-medium mb-2">Select First Tool</label> <select id="compare-tool-1" onchange="updateComparison()" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-surface-900 border border-slate-200 dark:border-slate-700 focus:ring-2 focus:ring-primary-500 outline-none"> <option value="">Choose a tool...</option> </select>
+        </div>
+        <div><label class="block text-sm font-medium mb-2">Select Second Tool</label> <select id="compare-tool-2" onchange="updateComparison()" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-surface-900 border border-slate-200 dark:border-slate-700 focus:ring-2 focus:ring-primary-500 outline-none"> <option value="">Choose a tool...</option> </select>
+        </div>
+       </div>
+      </div><!-- Popular Comparisons -->
+      <div class="mb-12">
+       <h2 class="font-heading text-xl font-bold mb-4">Popular Comparisons</h2>
+       <div class="flex flex-wrap gap-3"><button onclick="setComparison('chatgpt', 'jasper')" class="px-4 py-2 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-primary-100 dark:hover:bg-primary-900/30 text-sm font-medium transition-colors"> ChatGPT vs Jasper </button> <button onclick="setComparison('midjourney', 'dalle')" class="px-4 py-2 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-primary-100 dark:hover:bg-primary-900/30 text-sm font-medium transition-colors"> Midjourney vs DALL-E </button> <button onclick="setComparison('runway', 'pictory')" class="px-4 py-2 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-primary-100 dark:hover:bg-primary-900/30 text-sm font-medium transition-colors"> Runway vs Pictory </button> <button onclick="setComparison('notion', 'gamma')" class="px-4 py-2 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-primary-100 dark:hover:bg-primary-900/30 text-sm font-medium transition-colors"> Notion AI vs Gamma </button> <button onclick="setComparison('canva', 'leonardo')" class="px-4 py-2 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-primary-100 dark:hover:bg-primary-900/30 text-sm font-medium transition-colors"> Canva AI vs Leonardo </button>
+       </div>
+      </div><!-- Comparison Table -->
+      <div id="comparison-table" class="hidden"><!-- Comparison will be rendered here -->
+      </div><!-- Empty State -->
+      <div id="comparison-empty" class="text-center py-20">
+       <div class="text-6xl mb-4">
+        ⚖️
+       </div>
+       <h3 class="font-heading text-xl font-bold mb-2">Select Two Tools to Compare</h3>
+       <p class="text-slate-600 dark:text-slate-400">Choose tools from the dropdowns above or click a popular comparison</p>
+      </div>
+     </div>
+    </section><!-- SIDE HUSTLES PAGE -->
+    <section id="page-hustles" class="page-section hidden">
+     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12"><!-- Hero -->
+      <div class="text-center mb-16">
+       <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400 text-sm font-medium mb-4">
+        💰 Earn Money With AI
+       </div>
+       <h1 class="font-heading text-4xl sm:text-5xl font-bold mb-4">AI Side Hustles</h1>
+       <p class="text-slate-600 dark:text-slate-400 max-w-2xl mx-auto text-lg">Real ways to make money using AI tools. Step-by-step guides for beginners.</p>
+      </div><!-- Hustle Categories -->
+      <div id="hustles-grid" class="space-y-8"><!-- Hustles will be rendered here -->
+      </div>
+     </div>
+    </section><!-- LEARNING HUB PAGE -->
+    <section id="page-learning" class="page-section hidden">
+     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="text-center mb-16">
+       <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 text-sm font-medium mb-4">
+        📚 Learn AI
+       </div>
+       <h1 class="font-heading text-4xl sm:text-5xl font-bold mb-4">AI Learning Hub</h1>
+       <p class="text-slate-600 dark:text-slate-400 max-w-2xl mx-auto text-lg">Free guides and tutorials to master AI tools and start earning</p>
+      </div><!-- Learning Paths -->
+      <div id="learning-content"><!-- Learning content will be rendered here -->
+      </div>
+     </div>
+    </section><!-- BOOKMARKS PAGE -->
+    <section id="page-bookmarks" class="page-section hidden">
+     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="text-center mb-12">
+       <h1 class="font-heading text-4xl font-bold mb-4">Your Bookmarked Tools</h1>
+       <p class="text-slate-600 dark:text-slate-400">Tools you've saved for later</p>
+      </div>
+      <div id="bookmarks-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"><!-- Bookmarks will be rendered here -->
+      </div>
+      <div id="bookmarks-empty" class="hidden text-center py-20">
+       <div class="text-6xl mb-4">
+        📌
+       </div>
+       <h3 class="font-heading text-xl font-bold mb-2">No Bookmarks Yet</h3>
+       <p class="text-slate-600 dark:text-slate-400 mb-6">Save your favorite AI tools for quick access</p><button onclick="navigateTo('directory')" class="px-6 py-3 bg-primary-500 hover:bg-primary-600 text-white font-semibold rounded-xl transition-colors"> Browse AI Tools </button>
+      </div>
+     </div>
+    </section>
+   </main><!-- Footer -->
+   <footer class="bg-surface-900 dark:bg-surface-950 text-white border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+     <div class="grid md:grid-cols-4 gap-8 mb-8">
+      <div>
+       <div class="flex items-center gap-2 mb-4">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-primary-500 to-accent-500 flex items-center justify-center">
+         <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+         </svg>
+        </div><span class="font-heading font-bold text-xl">AI Hustle Hub</span>
+       </div>
+       <p class="text-slate-400 text-sm">Discover AI tools that help you work faster and earn online.</p>
+      </div>
+      <div>
+       <h4 class="font-heading font-bold mb-4">Explore</h4>
+       <ul class="space-y-2 text-sm text-slate-400">
+        <li><button onclick="navigateTo('directory')" class="hover:text-white transition-colors">AI Tools Directory</button></li>
+        <li><button onclick="navigateTo('compare')" class="hover:text-white transition-colors">Compare Tools</button></li>
+        <li><button onclick="navigateTo('hustles')" class="hover:text-white transition-colors">Side Hustles</button></li>
+        <li><button onclick="navigateTo('learning')" class="hover:text-white transition-colors">Learning Hub</button></li>
+       </ul>
+      </div>
+      <div>
+       <h4 class="font-heading font-bold mb-4">Categories</h4>
+       <ul class="space-y-2 text-sm text-slate-400">
+        <li><button onclick="navigateTo('directory'); setTimeout(() => { document.getElementById('category-filter').value = 'writing'; filterTools(); }, 100)" class="hover:text-white transition-colors">Writing AI</button></li>
+        <li><button onclick="navigateTo('directory'); setTimeout(() => { document.getElementById('category-filter').value = 'image'; filterTools(); }, 100)" class="hover:text-white transition-colors">Image Generation</button></li>
+        <li><button onclick="navigateTo('directory'); setTimeout(() => { document.getElementById('category-filter').value = 'video'; filterTools(); }, 100)" class="hover:text-white transition-colors">Video Creation</button></li>
+        <li><button onclick="navigateTo('directory'); setTimeout(() => { document.getElementById('category-filter').value = 'automation'; filterTools(); }, 100)" class="hover:text-white transition-colors">Automation</button></li>
+       </ul>
+      </div>
+      <div>
+       <h4 class="font-heading font-bold mb-4">Resources</h4>
+       <ul class="space-y-2 text-sm text-slate-400">
+        <li><button onclick="navigateTo('learning')" class="hover:text-white transition-colors">Beginner Guides</button></li>
+        <li><button onclick="navigateTo('hustles')" class="hover:text-white transition-colors">Earning Tutorials</button></li>
+        <li><button onclick="navigateTo('compare')" class="hover:text-white transition-colors">Tool Comparisons</button></li>
+       </ul>
+      </div>
+     </div>
+     <div class="pt-8 border-t border-slate-800 text-center text-sm text-slate-400">
+      <p>© 2024 AI Hustle Hub. Made with ❤️ for AI enthusiasts worldwide.</p>
+     </div>
+    </div>
+   </footer>
+  </div>
+  <script>
+    // ==========================================
+    // AI TOOLS DATABASE
+    // ==========================================
+    const aiTools = [
+      {
+        id: 'chatgpt',
+        name: 'ChatGPT',
+        description: 'Advanced AI chatbot for writing, coding, analysis, and creative tasks',
+        category: 'writing',
+        pricing: 'freemium',
+        website: 'https://chat.openai.com',
+        icon: '🤖',
+        featured: true,
+        trending: true,
+        beginner: true,
+        freelancing: true,
+        content: true,
+        rating: 4.9,
+        users: '100M+',
+        features: ['Text Generation', 'Code Assistance', 'Translation', 'Summarization', 'Creative Writing', 'Research Help'],
+        useCases: ['Content writing', 'Customer support', 'Code debugging', 'Email drafting', 'Learning assistant'],
+        howToUse: [
+          'Create a free account at chat.openai.com',
+          'Start a new conversation in the chat interface',
+          'Type your prompt clearly and specifically',
+          'Review and refine the AI response',
+          'Copy or export the generated content'
+        ],
+        earningMethods: [
+          {
+            title: 'Freelance Writing Services',
+            steps: ['Master prompt engineering', 'Create writing samples using ChatGPT', 'Set up profiles on Fiverr, Upwork', 'Offer blog posts, articles, copywriting', 'Charge $50-$500 per project'],
+            potential: '$1,000-$10,000/month'
+          },
+          {
+            title: 'AI Content Agency',
+            steps: ['Build a portfolio of AI-assisted content', 'Create packages for businesses', 'Use ChatGPT for drafts, then edit', 'Offer social media content, newsletters', 'Scale with multiple clients'],
+            potential: '$3,000-$20,000/month'
+          },
+          {
+            title: 'Prompt Engineering Services',
+            steps: ['Learn advanced prompting techniques', 'Create custom prompts for businesses', 'Sell prompt templates on Gumroad', 'Offer consulting services', 'Build prompt libraries'],
+            potential: '$500-$5,000/month'
+          }
+        ]
+      },
+      {
+        id: 'canva',
+        name: 'Canva AI',
+        description: 'AI-powered design platform for creating stunning graphics, presentations, and videos',
+        category: 'image',
+        pricing: 'freemium',
+        website: 'https://www.canva.com',
+        icon: '🎨',
+        featured: true,
+        trending: true,
+        beginner: true,
+        freelancing: true,
+        content: true,
+        rating: 4.8,
+        users: '150M+',
+        features: ['Magic Design', 'Text to Image', 'Background Remover', 'Magic Write', 'Brand Kit', 'Video Editor'],
+        useCases: ['Social media graphics', 'Presentations', 'Marketing materials', 'Logo design', 'Video creation'],
+        howToUse: [
+          'Sign up for a free Canva account',
+          'Choose a template or start from scratch',
+          'Use Magic Design for AI suggestions',
+          'Customize colors, fonts, and elements',
+          'Download or share your design'
+        ],
+        earningMethods: [
+          {
+            title: 'Social Media Management',
+            steps: ['Create branded templates', 'Offer monthly content packages', 'Use Canva for quick turnaround', 'Manage multiple client accounts', 'Automate with scheduling tools'],
+            potential: '$1,500-$8,000/month'
+          },
+          {
+            title: 'Template Business',
+            steps: ['Design professional templates', 'Sell on Canva Creators or Etsy', 'Create niche-specific bundles', 'Build passive income streams', 'Update templates regularly'],
+            potential: '$500-$5,000/month passive'
+          },
+          {
+            title: 'Presentation Design Services',
+            steps: ['Master Canva presentation tools', 'Create stunning pitch decks', 'Target startups and businesses', 'Offer rush delivery premiums', 'Build corporate relationships'],
+            potential: '$2,000-$10,000/month'
+          }
+        ]
+      },
+      {
+        id: 'midjourney',
+        name: 'Midjourney',
+        description: 'AI art generator creating stunning, imaginative images from text descriptions',
+        category: 'image',
+        pricing: 'paid',
+        website: 'https://www.midjourney.com',
+        icon: '🖼️',
+        featured: true,
+        trending: true,
+        beginner: false,
+        freelancing: true,
+        content: true,
+        rating: 4.9,
+        users: '16M+',
+        features: ['Text to Image', 'Style Variations', 'Upscaling', 'Image Blending', 'Aspect Ratios', 'Artistic Styles'],
+        useCases: ['Digital art', 'Book covers', 'Marketing visuals', 'Concept art', 'NFT creation'],
+        howToUse: [
+          'Join the Midjourney Discord server',
+          'Subscribe to a plan ($10-$60/month)',
+          'Use /imagine command with your prompt',
+          'Select variations and upscale favorites',
+          'Download high-resolution images'
+        ],
+        earningMethods: [
+          {
+            title: 'Print-on-Demand Business',
+            steps: ['Generate unique AI artwork', 'Upload to Printful, Redbubble, Etsy', 'Create themed collections', 'Optimize listings for SEO', 'Scale with trending designs'],
+            potential: '$500-$10,000/month'
+          },
+          {
+            title: 'Stock Image Contributor',
+            steps: ['Create high-quality AI images', 'Submit to Adobe Stock, Shutterstock', 'Build diverse portfolio', 'Focus on commercial needs', 'Earn per download'],
+            potential: '$200-$3,000/month passive'
+          },
+          {
+            title: 'Custom Art Commissions',
+            steps: ['Showcase portfolio on social media', 'Offer custom AI art services', 'Create book covers, album art', 'Charge premium for exclusivity', 'Build repeat clients'],
+            potential: '$1,000-$8,000/month'
+          }
+        ]
+      },
+      {
+        id: 'notion',
+        name: 'Notion AI',
+        description: 'AI-powered workspace for notes, docs, and project management with smart assistance',
+        category: 'productivity',
+        pricing: 'freemium',
+        website: 'https://www.notion.so',
+        icon: '📝',
+        featured: true,
+        beginner: true,
+        freelancing: true,
+        rating: 4.7,
+        users: '35M+',
+        features: ['AI Writing', 'Summarization', 'Action Items', 'Translation', 'Templates', 'Database Views'],
+        useCases: ['Project management', 'Note-taking', 'Knowledge base', 'Team collaboration', 'Personal productivity'],
+        howToUse: [
+          'Create a Notion account',
+          'Set up your workspace structure',
+          'Use AI commands (Ctrl+J) for assistance',
+          'Create databases and templates',
+          'Share and collaborate with others'
+        ],
+        earningMethods: [
+          {
+            title: 'Notion Template Business',
+            steps: ['Design useful templates', 'Sell on Gumroad or Notion marketplace', 'Create video tutorials', 'Build email list for updates', 'Offer customization services'],
+            potential: '$1,000-$15,000/month'
+          },
+          {
+            title: 'Notion Consulting',
+            steps: ['Master Notion features', 'Help businesses set up workspaces', 'Create SOPs and workflows', 'Offer training sessions', 'Provide ongoing support'],
+            potential: '$2,000-$10,000/month'
+          }
+        ]
+      },
+      {
+        id: 'runway',
+        name: 'Runway',
+        description: 'Professional AI video editing and generation platform for creators',
+        category: 'video',
+        pricing: 'freemium',
+        website: 'https://runwayml.com',
+        icon: '🎬',
+        featured: true,
+        trending: true,
+        freelancing: true,
+        content: true,
+        rating: 4.6,
+        users: '5M+',
+        features: ['Gen-2 Video Generation', 'Background Removal', 'Motion Tracking', 'Green Screen', 'Audio Cleanup', 'Inpainting'],
+        useCases: ['Video editing', 'Special effects', 'Content creation', 'Film production', 'Social media'],
+        howToUse: [
+          'Sign up at runwayml.com',
+          'Choose your project type',
+          'Upload or generate video content',
+          'Apply AI tools and effects',
+          'Export in your desired format'
+        ],
+        earningMethods: [
+          {
+            title: 'Video Editing Services',
+            steps: ['Master Runway tools', 'Create demo reel', 'Offer on freelance platforms', 'Focus on quick turnaround', 'Build agency partnerships'],
+            potential: '$2,000-$15,000/month'
+          },
+          {
+            title: 'Faceless YouTube Channels',
+            steps: ['Pick profitable niches', 'Use AI for content generation', 'Create consistent posting schedule', 'Monetize through AdSense', 'Add affiliate marketing'],
+            potential: '$500-$20,000/month'
+          }
+        ]
+      },
+      {
+        id: 'jasper',
+        name: 'Jasper AI',
+        description: 'Enterprise-grade AI content platform for marketing teams and businesses',
+        category: 'writing',
+        pricing: 'paid',
+        website: 'https://www.jasper.ai',
+        icon: '✍️',
+        featured: true,
+        freelancing: true,
+        content: true,
+        rating: 4.5,
+        users: '100K+',
+        features: ['Brand Voice', 'Campaign Generator', 'Art Generation', 'Browser Extension', 'Team Collaboration', 'Templates'],
+        useCases: ['Marketing copy', 'Ad campaigns', 'Blog posts', 'Social media', 'Email marketing'],
+        howToUse: [
+          'Start a Jasper trial',
+          'Set up your brand voice',
+          'Choose a template or start fresh',
+          'Generate and refine content',
+          'Collaborate with your team'
+        ],
+        earningMethods: [
+          {
+            title: 'Marketing Copywriting',
+            steps: ['Learn marketing fundamentals', 'Master Jasper templates', 'Target e-commerce businesses', 'Offer ad copy packages', 'Build retainer relationships'],
+            potential: '$3,000-$15,000/month'
+          }
+        ]
+      },
+      {
+        id: 'elevenlabs',
+        name: 'ElevenLabs',
+        description: 'Realistic AI voice generation and text-to-speech platform',
+        category: 'voice',
+        pricing: 'freemium',
+        website: 'https://elevenlabs.io',
+        icon: '🎙️',
+        featured: true,
+        trending: true,
+        content: true,
+        rating: 4.8,
+        users: '2M+',
+        features: ['Voice Cloning', 'Text to Speech', 'Voice Library', 'Multiple Languages', 'API Access', 'Audio Projects'],
+        useCases: ['Audiobooks', 'Podcasts', 'Video narration', 'Voiceovers', 'Accessibility'],
+        howToUse: [
+          'Create an ElevenLabs account',
+          'Choose or clone a voice',
+          'Enter your text content',
+          'Adjust voice settings',
+          'Generate and download audio'
+        ],
+        earningMethods: [
+          {
+            title: 'Voiceover Services',
+            steps: ['Create voice samples', 'Offer on Fiverr, Upwork', 'Target YouTubers, businesses', 'Provide quick delivery', 'Build subscription clients'],
+            potential: '$1,000-$8,000/month'
+          },
+          {
+            title: 'Audiobook Production',
+            steps: ['Partner with authors', 'Use AI for narration', 'Edit and master audio', 'Distribute on Audible, Findaway', 'Earn royalties'],
+            potential: '$500-$5,000/month'
+          }
+        ]
+      },
+      {
+        id: 'pictory',
+        name: 'Pictory',
+        description: 'AI video creation platform that turns text and scripts into videos',
+        category: 'video',
+        pricing: 'paid',
+        website: 'https://pictory.ai',
+        icon: '📹',
+        freelancing: true,
+        content: true,
+        beginner: true,
+        rating: 4.4,
+        users: '1M+',
+        features: ['Script to Video', 'Blog to Video', 'Auto Captions', 'Stock Library', 'Brand Kit', 'AI Voiceover'],
+        useCases: ['YouTube videos', 'Social media content', 'Marketing videos', 'Training content', 'Repurposing'],
+        howToUse: [
+          'Sign up for Pictory',
+          'Choose script to video or article to video',
+          'Paste your content',
+          'Select visuals and voiceover',
+          'Edit and export your video'
+        ],
+        earningMethods: [
+          {
+            title: 'Video Content Agency',
+            steps: ['Master Pictory workflows', 'Create video packages', 'Target content marketers', 'Offer repurposing services', 'Build recurring revenue'],
+            potential: '$2,000-$12,000/month'
+          }
+        ]
+      },
+      {
+        id: 'zapier',
+        name: 'Zapier',
+        description: 'Automation platform connecting 5000+ apps with AI-powered workflows',
+        category: 'automation',
+        pricing: 'freemium',
+        website: 'https://zapier.com',
+        icon: '⚡',
+        featured: true,
+        freelancing: true,
+        automation: true,
+        beginner: true,
+        rating: 4.7,
+        users: '2M+',
+        features: ['5000+ Integrations', 'AI Actions', 'Multi-step Zaps', 'Filters & Paths', 'Scheduling', 'Webhooks'],
+        useCases: ['Workflow automation', 'Data syncing', 'Lead management', 'Social posting', 'Email automation'],
+        howToUse: [
+          'Create a Zapier account',
+          'Choose your trigger app',
+          'Select your action app',
+          'Map data fields',
+          'Test and activate your Zap'
+        ],
+        earningMethods: [
+          {
+            title: 'Automation Consulting',
+            steps: ['Master popular integrations', 'Identify business pain points', 'Create automation solutions', 'Charge setup + monthly fees', 'Build maintenance contracts'],
+            potential: '$3,000-$20,000/month'
+          }
+        ]
+      },
+      {
+        id: 'make',
+        name: 'Make (Integromat)',
+        description: 'Visual automation platform for complex workflows and integrations',
+        category: 'automation',
+        pricing: 'freemium',
+        website: 'https://www.make.com',
+        icon: '🔧',
+        freelancing: true,
+        automation: true,
+        rating: 4.6,
+        users: '500K+',
+        features: ['Visual Builder', '1500+ Apps', 'API Connections', 'Data Transformations', 'Error Handling', 'Scheduling'],
+        useCases: ['Complex automations', 'API integrations', 'Data processing', 'E-commerce workflows', 'Custom solutions'],
+        howToUse: [
+          'Sign up at make.com',
+          'Create a new scenario',
+          'Add modules and connections',
+          'Configure data mapping',
+          'Test and schedule your automation'
+        ],
+        earningMethods: [
+          {
+            title: 'Custom Automation Development',
+            steps: ['Learn advanced features', 'Build complex scenarios', 'Target agencies and businesses', 'Offer custom solutions', 'Provide documentation'],
+            potential: '$4,000-$25,000/month'
+          }
+        ]
+      },
+      {
+        id: 'synthesia',
+        name: 'Synthesia',
+        description: 'AI video generation platform with realistic AI avatars',
+        category: 'video',
+        pricing: 'paid',
+        website: 'https://www.synthesia.io',
+        icon: '👤',
+        featured: true,
+        content: true,
+        rating: 4.5,
+        users: '50K+',
+        features: ['AI Avatars', '120+ Languages', 'Custom Avatars', 'Screen Recording', 'Templates', 'Brand Kit'],
+        useCases: ['Training videos', 'Marketing', 'Explainer videos', 'Multilingual content', 'Internal comms'],
+        howToUse: [
+          'Sign up for Synthesia',
+          'Choose an AI avatar',
+          'Write your script',
+          'Customize visuals',
+          'Generate and download video'
+        ],
+        earningMethods: [
+          {
+            title: 'Corporate Training Videos',
+            steps: ['Target HR departments', 'Create training packages', 'Offer multilingual versions', 'Provide ongoing updates', 'Build enterprise relationships'],
+            potential: '$5,000-$30,000/month'
+          }
+        ]
+      },
+      {
+        id: 'copyai',
+        name: 'Copy.ai',
+        description: 'AI copywriting tool for marketing content and sales copy',
+        category: 'writing',
+        pricing: 'freemium',
+        website: 'https://www.copy.ai',
+        icon: '📄',
+        beginner: true,
+        freelancing: true,
+        content: true,
+        rating: 4.4,
+        users: '10M+',
+        features: ['90+ Templates', 'Brand Voice', 'Chat Interface', 'Workflows', 'Team Features', 'API Access'],
+        useCases: ['Ad copy', 'Product descriptions', 'Blog intros', 'Social posts', 'Email subject lines'],
+        howToUse: [
+          'Create a free Copy.ai account',
+          'Choose a template or use chat',
+          'Enter your product/topic details',
+          'Generate multiple variations',
+          'Edit and refine outputs'
+        ],
+        earningMethods: [
+          {
+            title: 'E-commerce Copywriting',
+            steps: ['Specialize in product descriptions', 'Target Shopify store owners', 'Offer bulk packages', 'Use Copy.ai for speed', 'Add SEO optimization'],
+            potential: '$1,500-$8,000/month'
+          }
+        ]
+      },
+      {
+        id: 'leonardo',
+        name: 'Leonardo AI',
+        description: 'AI image generation platform with custom model training',
+        category: 'image',
+        pricing: 'freemium',
+        website: 'https://leonardo.ai',
+        icon: '🎭',
+        trending: true,
+        content: true,
+        rating: 4.6,
+        users: '4M+',
+        features: ['Custom Models', 'Fine-tuning', 'Image to Image', 'Upscaling', 'Canvas Editor', 'Motion'],
+        useCases: ['Game assets', 'Character design', 'Marketing visuals', 'Art creation', 'Concept art'],
+        howToUse: [
+          'Sign up at leonardo.ai',
+          'Choose a pre-trained model',
+          'Enter your prompt',
+          'Adjust settings and generate',
+          'Download or edit in canvas'
+        ],
+        earningMethods: [
+          {
+            title: 'Game Asset Creation',
+            steps: ['Learn game art styles', 'Create asset packs', 'Sell on Unity Asset Store, itch.io', 'Offer custom commissions', 'Build game dev relationships'],
+            potential: '$1,000-$10,000/month'
+          }
+        ]
+      },
+      {
+        id: 'descript',
+        name: 'Descript',
+        description: 'AI-powered audio and video editing through text editing',
+        category: 'video',
+        pricing: 'freemium',
+        website: 'https://www.descript.com',
+        icon: '✂️',
+        featured: true,
+        content: true,
+        beginner: true,
+        rating: 4.7,
+        users: '3M+',
+        features: ['Transcription', 'Overdub (Voice Clone)', 'Filler Word Removal', 'Screen Recording', 'Studio Sound', 'Collaboration'],
+        useCases: ['Podcast editing', 'Video editing', 'Transcription', 'Voice cloning', 'Screen tutorials'],
+        howToUse: [
+          'Create a Descript account',
+          'Upload audio or video',
+          'Edit by modifying the transcript',
+          'Use AI features for cleanup',
+          'Export in your format'
+        ],
+        earningMethods: [
+          {
+            title: 'Podcast Editing Services',
+            steps: ['Master Descript editing', 'Target podcasters', 'Offer packages (editing + show notes)', 'Provide fast turnaround', 'Build weekly clients'],
+            potential: '$2,000-$10,000/month'
+          }
+        ]
+      },
+      {
+        id: 'luma',
+        name: 'Luma AI',
+        description: 'AI 3D capture and video generation platform',
+        category: 'video',
+        pricing: 'freemium',
+        website: 'https://lumalabs.ai',
+        icon: '🌐',
+        trending: true,
+        rating: 4.5,
+        users: '1M+',
+        features: ['3D Capture', 'Dream Machine', 'NeRF Technology', 'Video Generation', 'API Access', 'High Quality'],
+        useCases: ['3D modeling', 'Video generation', 'Product visualization', 'Virtual tours', 'Creative content'],
+        howToUse: [
+          'Download Luma AI app or use web',
+          'Capture 3D or enter prompt',
+          'Process with AI',
+          'View and export 3D/video',
+          'Share or embed'
+        ],
+        earningMethods: [
+          {
+            title: '3D Product Photography',
+            steps: ['Master 3D capture techniques', 'Target e-commerce brands', 'Create interactive 3D views', 'Offer virtual showrooms', 'Build premium packages'],
+            potential: '$2,000-$15,000/month'
+          }
+        ]
+      },
+      {
+        id: 'gamma',
+        name: 'Gamma',
+        description: 'AI presentation and document creation platform',
+        category: 'productivity',
+        pricing: 'freemium',
+        website: 'https://gamma.app',
+        icon: '📊',
+        trending: true,
+        beginner: true,
+        freelancing: true,
+        rating: 4.6,
+        users: '2M+',
+        features: ['AI Generation', 'Beautiful Templates', 'Interactive Elements', 'Embedding', 'Analytics', 'Collaboration'],
+        useCases: ['Presentations', 'Pitch decks', 'Reports', 'Proposals', 'Landing pages'],
+        howToUse: [
+          'Sign up at gamma.app',
+          'Start with AI or template',
+          'Enter your topic or paste content',
+          'Customize the generated deck',
+          'Present or share'
+        ],
+        earningMethods: [
+          {
+            title: 'Pitch Deck Design',
+            steps: ['Master Gamma features', 'Target startups', 'Create investor-ready decks', 'Offer revision packages', 'Build founder network'],
+            potential: '$2,000-$12,000/month'
+          }
+        ]
+      },
+      {
+        id: 'dalle',
+        name: 'DALL-E 3',
+        description: 'OpenAI\'s advanced AI image generation model',
+        category: 'image',
+        pricing: 'paid',
+        website: 'https://openai.com/dall-e-3',
+        icon: '🎨',
+        featured: true,
+        trending: true,
+        beginner: true,
+        content: true,
+        rating: 4.7,
+        users: '50M+',
+        features: ['Text Understanding', 'High Quality', 'ChatGPT Integration', 'Style Control', 'Safe Generation', 'API Access'],
+        useCases: ['Marketing images', 'Social media', 'Illustrations', 'Concept art', 'Product mockups'],
+        howToUse: [
+          'Access via ChatGPT Plus or API',
+          'Describe your image in detail',
+          'Specify style, mood, composition',
+          'Generate and iterate',
+          'Download high-res images'
+        ],
+        earningMethods: [
+          {
+            title: 'Custom Illustration Services',
+            steps: ['Build illustration portfolio', 'Target authors, marketers', 'Offer children\'s book illustrations', 'Create blog header images', 'Provide unlimited revisions'],
+            potential: '$1,500-$10,000/month'
+          }
+        ]
+      },
+      {
+        id: 'claude',
+        name: 'Claude',
+        description: 'Anthropic\'s helpful, harmless, and honest AI assistant',
+        category: 'writing',
+        pricing: 'freemium',
+        website: 'https://claude.ai',
+        icon: '🧠',
+        featured: true,
+        trending: true,
+        beginner: true,
+        freelancing: true,
+        rating: 4.8,
+        users: '20M+',
+        features: ['Long Context', 'Document Analysis', 'Code Generation', 'Safe AI', 'Artifacts', 'Projects'],
+        useCases: ['Research', 'Writing', 'Analysis', 'Coding', 'Learning'],
+        howToUse: [
+          'Sign up at claude.ai',
+          'Start a conversation',
+          'Upload documents if needed',
+          'Ask detailed questions',
+          'Use Projects for organization'
+        ],
+        earningMethods: [
+          {
+            title: 'Research & Analysis Services',
+            steps: ['Master Claude\'s analysis features', 'Target businesses, researchers', 'Offer report generation', 'Provide data synthesis', 'Build expertise packages'],
+            potential: '$2,000-$15,000/month'
+          }
+        ]
+      },
+      {
+        id: 'perplexity',
+        name: 'Perplexity AI',
+        description: 'AI-powered search engine with cited answers',
+        category: 'productivity',
+        pricing: 'freemium',
+        website: 'https://www.perplexity.ai',
+        icon: '🔍',
+        trending: true,
+        beginner: true,
+        rating: 4.6,
+        users: '10M+',
+        features: ['Real-time Search', 'Citations', 'Follow-up Questions', 'Collections', 'Pro Search', 'API'],
+        useCases: ['Research', 'Fact-checking', 'Learning', 'Content research', 'Due diligence'],
+        howToUse: [
+          'Go to perplexity.ai',
+          'Enter your question',
+          'Review cited answers',
+          'Ask follow-up questions',
+          'Save to collections'
+        ],
+        earningMethods: [
+          {
+            title: 'Research Services',
+            steps: ['Master research techniques', 'Offer fact-checking services', 'Create research reports', 'Target content creators', 'Build research packages'],
+            potential: '$1,000-$8,000/month'
+          }
+        ]
+      },
+      {
+        id: 'grammarly',
+        name: 'Grammarly',
+        description: 'AI writing assistant for grammar, clarity, and tone',
+        category: 'writing',
+        pricing: 'freemium',
+        website: 'https://www.grammarly.com',
+        icon: '✓',
+        beginner: true,
+        content: true,
+        rating: 4.6,
+        users: '30M+',
+        features: ['Grammar Check', 'Tone Detection', 'Plagiarism Checker', 'Rewrite Suggestions', 'Browser Extension', 'GrammarlyGO'],
+        useCases: ['Writing improvement', 'Proofreading', 'Academic writing', 'Professional emails', 'Content editing'],
+        howToUse: [
+          'Install Grammarly extension',
+          'Write in any app or browser',
+          'Review AI suggestions',
+          'Accept or modify corrections',
+          'Check overall score'
+        ],
+        earningMethods: [
+          {
+            title: 'Proofreading Services',
+            steps: ['Use Grammarly Premium', 'Offer editing services', 'Target students, professionals', 'Provide quick turnaround', 'Build academic relationships'],
+            potential: '$800-$5,000/month'
+          }
+        ]
+      },
+      {
+        id: 'otter',
+        name: 'Otter.ai',
+        description: 'AI transcription and meeting notes platform',
+        category: 'productivity',
+        pricing: 'freemium',
+        website: 'https://otter.ai',
+        icon: '📝',
+        beginner: true,
+        freelancing: true,
+        rating: 4.5,
+        users: '10M+',
+        features: ['Live Transcription', 'Meeting Summary', 'Speaker ID', 'Search', 'Integration', 'Export'],
+        useCases: ['Meeting notes', 'Interviews', 'Lectures', 'Podcasts', 'Accessibility'],
+        howToUse: [
+          'Sign up at otter.ai',
+          'Record or upload audio',
+          'Review transcription',
+          'Edit and highlight key points',
+          'Share or export'
+        ],
+        earningMethods: [
+          {
+            title: 'Transcription Services',
+            steps: ['Master Otter features', 'Offer meeting notes services', 'Target busy professionals', 'Provide summary reports', 'Build retainer clients'],
+            potential: '$1,000-$6,000/month'
+          }
+        ]
+      },
+      {
+        id: 'heygen',
+        name: 'HeyGen',
+        description: 'AI avatar video creation platform for marketing',
+        category: 'video',
+        pricing: 'paid',
+        website: 'https://www.heygen.com',
+        icon: '🎥',
+        content: true,
+        freelancing: true,
+        rating: 4.4,
+        users: '1M+',
+        features: ['AI Avatars', 'Voice Cloning', 'Templates', 'Personalization', 'API', 'Translations'],
+        useCases: ['Marketing videos', 'Training', 'Personalized outreach', 'Social content', 'Product demos'],
+        howToUse: [
+          'Create HeyGen account',
+          'Choose or create avatar',
+          'Write your script',
+          'Generate video',
+          'Download and share'
+        ],
+        earningMethods: [
+          {
+            title: 'Personalized Video Marketing',
+            steps: ['Master HeyGen features', 'Target sales teams', 'Create outreach videos', 'Offer video sequences', 'Build B2B relationships'],
+            potential: '$3,000-$15,000/month'
+          }
+        ]
+      },
+      {
+        id: 'writesonic',
+        name: 'Writesonic',
+        description: 'AI content generation platform for marketers',
+        category: 'writing',
+        pricing: 'freemium',
+        website: 'https://writesonic.com',
+        icon: '⚡',
+        beginner: true,
+        freelancing: true,
+        content: true,
+        rating: 4.3,
+        users: '5M+',
+        features: ['Chatsonic', 'SEO Articles', 'Landing Pages', 'Ad Copy', 'Voice Commands', 'API'],
+        useCases: ['Blog posts', 'Ad copy', 'Landing pages', 'Product descriptions', 'Social posts'],
+        howToUse: [
+          'Sign up at writesonic.com',
+          'Choose content type',
+          'Enter topic and details',
+          'Generate content',
+          'Edit and publish'
+        ],
+        earningMethods: [
+          {
+            title: 'SEO Content Services',
+            steps: ['Learn SEO fundamentals', 'Use Writesonic for drafts', 'Optimize for keywords', 'Target small businesses', 'Offer monthly packages'],
+            potential: '$1,500-$8,000/month'
+          }
+        ]
+      },
+      {
+        id: 'suno',
+        name: 'Suno AI',
+        description: 'AI music generation platform that creates songs from text',
+        category: 'voice',
+        pricing: 'freemium',
+        website: 'https://suno.com',
+        icon: '🎵',
+        trending: true,
+        content: true,
+        rating: 4.5,
+        users: '2M+',
+        features: ['Text to Music', 'Lyrics Generation', 'Multiple Genres', 'Full Songs', 'Remix', 'Download'],
+        useCases: ['Music creation', 'Content soundtracks', 'Jingles', 'Personal projects', 'Background music'],
+        howToUse: [
+          'Visit suno.com',
+          'Enter your song description or lyrics',
+          'Choose a style/genre',
+          'Generate your song',
+          'Download and use'
+        ],
+        earningMethods: [
+          {
+            title: 'Custom Jingle Creation',
+            steps: ['Master Suno generation', 'Target small businesses', 'Create brand jingles', 'Offer podcast intros', 'Build music library'],
+            potential: '$500-$5,000/month'
+          }
+        ]
+      },
+      {
+        id: 'invideo',
+        name: 'InVideo AI',
+        description: 'AI video creation platform for social media content',
+        category: 'video',
+        pricing: 'freemium',
+        website: 'https://invideo.io',
+        icon: '🎞️',
+        beginner: true,
+        content: true,
+        freelancing: true,
+        rating: 4.4,
+        users: '7M+',
+        features: ['Text to Video', 'Templates', 'Stock Library', 'AI Script', 'Voice Over', 'Export'],
+        useCases: ['YouTube videos', 'Social media', 'Ads', 'Explainers', 'Tutorials'],
+        howToUse: [
+          'Sign up at invideo.io',
+          'Describe your video idea',
+          'AI generates script and video',
+          'Customize as needed',
+          'Export and publish'
+        ],
+        earningMethods: [
+          {
+            title: 'Social Media Video Services',
+            steps: ['Master InVideo templates', 'Target influencers', 'Create Reels/TikToks', 'Offer bulk packages', 'Build recurring clients'],
+            potential: '$1,500-$10,000/month'
+          }
+        ]
+      }
+    ];
+
+    // Categories
+    const categories = [
+      { id: 'writing', name: 'Writing AI', icon: '✍️', color: 'bg-blue-500' },
+      { id: 'image', name: 'Image Generation', icon: '🎨', color: 'bg-pink-500' },
+      { id: 'video', name: 'Video Creation', icon: '🎬', color: 'bg-red-500' },
+      { id: 'voice', name: 'Voice AI', icon: '🎙️', color: 'bg-purple-500' },
+      { id: 'productivity', name: 'Productivity', icon: '📊', color: 'bg-green-500' },
+      { id: 'automation', name: 'Automation', icon: '⚡', color: 'bg-yellow-500' },
+      { id: 'coding', name: 'Coding AI', icon: '💻', color: 'bg-cyan-500' },
+      { id: 'marketing', name: 'Marketing AI', icon: '📈', color: 'bg-orange-500' },
+      { id: 'business', name: 'Business AI', icon: '💼', color: 'bg-indigo-500' },
+      { id: 'study', name: 'Study AI', icon: '📚', color: 'bg-teal-500' }
+    ];
+
+    // Side Hustles Data
+    const sideHustles = [
+      {
+        id: 'content-writing',
+        title: 'AI Content Writing',
+        icon: '✍️',
+        potential: '$1,000 - $10,000/month',
+        difficulty: 'Beginner',
+        description: 'Use AI writing tools to create blog posts, articles, marketing copy, and more for clients worldwide.',
+        tools: ['ChatGPT', 'Jasper', 'Copy.ai', 'Writesonic'],
+        steps: [
+          'Master prompt engineering for quality outputs',
+          'Build a portfolio of AI-assisted writing samples',
+          'Create profiles on Fiverr, Upwork, and Freelancer',
+          'Start with lower prices to build reviews',
+          'Specialize in a niche (tech, health, finance)',
+          'Gradually increase rates as you gain experience'
+        ],
+        platforms: ['Fiverr', 'Upwork', 'Contently', 'Medium Partner Program'],
+        tips: ['Always edit AI outputs for quality', 'Develop a unique voice', 'Meet deadlines consistently']
+      },
+      {
+        id: 'video-creation',
+        title: 'AI Video Creation',
+        icon: '🎬',
+        potential: '$500 - $20,000/month',
+        difficulty: 'Intermediate',
+        description: 'Create faceless YouTube channels, video content, and video editing services using AI tools.',
+        tools: ['Runway', 'Pictory', 'InVideo', 'Descript', 'Synthesia'],
+        steps: [
+          'Choose a profitable niche (finance, tech, motivation)',
+          'Use AI for script writing and video generation',
+          'Create consistent posting schedule (3-5 videos/week)',
+          'Optimize titles and thumbnails for clicks',
+          'Monetize through AdSense and sponsorships',
+          'Add affiliate marketing for extra income'
+        ],
+        platforms: ['YouTube', 'TikTok', 'Instagram Reels', 'Client Work'],
+        tips: ['Consistency beats perfection', 'Study successful channels', 'Reinvest in better tools']
+      },
+      {
+        id: 'design-services',
+        title: 'AI Design Services',
+        icon: '🎨',
+        potential: '$1,000 - $15,000/month',
+        difficulty: 'Beginner',
+        description: 'Offer logo design, social media graphics, and artwork creation using AI image generators.',
+        tools: ['Midjourney', 'DALL-E', 'Canva AI', 'Leonardo AI'],
+        steps: [
+          'Master AI image generation prompts',
+          'Build a diverse portfolio',
+          'List services on design marketplaces',
+          'Offer packages (logo + brand kit)',
+          'Create print-on-demand products',
+          'Sell digital downloads and templates'
+        ],
+        platforms: ['Fiverr', '99designs', 'Etsy', 'Creative Market'],
+        tips: ['Develop signature styles', 'Offer revisions', 'Build brand packages']
+      },
+      {
+        id: 'automation-services',
+        title: 'AI Automation Services',
+        icon: '🤖',
+        potential: '$3,000 - $25,000/month',
+        difficulty: 'Intermediate',
+        description: 'Help businesses automate repetitive tasks and workflows using no-code AI tools.',
+        tools: ['Zapier', 'Make', 'n8n', 'Airtable'],
+        steps: [
+          'Learn popular automation platforms',
+          'Identify common business pain points',
+          'Create case studies and demos',
+          'Offer free audits to find opportunities',
+          'Charge setup fee + monthly maintenance',
+          'Build productized service packages'
+        ],
+        platforms: ['Direct Outreach', 'LinkedIn', 'Upwork', 'Agency Partnerships'],
+        tips: ['Document everything', 'Start with small businesses', 'Offer ongoing support']
+      },
+      {
+        id: 'prompt-selling',
+        title: 'AI Prompt Selling',
+        icon: '💡',
+        potential: '$200 - $5,000/month',
+        difficulty: 'Beginner',
+        description: 'Create and sell effective prompts for AI tools like ChatGPT, Midjourney, and DALL-E.',
+        tools: ['ChatGPT', 'Midjourney', 'DALL-E', 'Stable Diffusion'],
+        steps: [
+          'Master prompt engineering',
+          'Create tested, effective prompts',
+          'Package prompts in themed bundles',
+          'List on prompt marketplaces',
+          'Create tutorial content',
+          'Build email list for launches'
+        ],
+        platforms: ['PromptBase', 'Gumroad', 'Etsy', 'Own Website'],
+        tips: ['Include examples with prompts', 'Offer variations', 'Update regularly']
+      },
+      {
+        id: 'social-media',
+        title: 'AI Social Media Management',
+        icon: '📱',
+        potential: '$1,500 - $10,000/month',
+        difficulty: 'Beginner',
+        description: 'Manage social media accounts using AI for content creation, scheduling, and analytics.',
+        tools: ['Canva AI', 'ChatGPT', 'Buffer', 'Later'],
+        steps: [
+          'Learn social media best practices',
+          'Use AI for content ideation and creation',
+          'Offer monthly management packages',
+          'Target local businesses first',
+          'Show ROI through analytics',
+          'Scale by hiring assistants'
+        ],
+        platforms: ['Direct Outreach', 'LinkedIn', 'Local Networking', 'Referrals'],
+        tips: ['Specialize in platforms', 'Show measurable results', 'Create content calendars']
+      }
+    ];
+
+    // Learning Guides Data
+    const learningGuides = [
+      {
+        id: 'freelancing-ai',
+        title: 'How to Start Freelancing with AI',
+        icon: '💼',
+        duration: '30 min read',
+        level: 'Beginner',
+        description: 'Complete guide to launching your freelance career using AI tools.',
+        sections: [
+          { title: 'Why AI + Freelancing', content: 'AI tools can 10x your productivity, allowing you to deliver better work faster and take on more clients.' },
+          { title: 'Choosing Your Niche', content: 'Focus on one area: writing, design, video, or automation. Specialization helps you stand out.' },
+          { title: 'Essential AI Tools', content: 'Start with ChatGPT for writing, Canva AI for design, and one specialized tool for your niche.' },
+          { title: 'Building Your Portfolio', content: 'Create 5-10 sample projects using AI. Showcase real results and case studies.' },
+          { title: 'Setting Up Profiles', content: 'Create optimized profiles on Fiverr, Upwork, and LinkedIn. Use keywords clients search for.' },
+          { title: 'Pricing Strategy', content: 'Start 20% below market rate, deliver exceptional work, collect reviews, then raise prices.' }
+        ]
+      },
+      {
+        id: 'faceless-youtube',
+        title: 'Create Faceless YouTube Channels with AI',
+        icon: '🎬',
+        duration: '45 min read',
+        level: 'Intermediate',
+        description: 'Step-by-step guide to building profitable YouTube channels without showing your face.',
+        sections: [
+          { title: 'Choosing Profitable Niches', content: 'Best niches: finance, tech reviews, motivational, educational, top 10 lists, documentaries.' },
+          { title: 'AI Script Writing', content: 'Use ChatGPT to research and write engaging scripts. Add hooks, storytelling, and CTAs.' },
+          { title: 'AI Video Generation', content: 'Use Pictory or InVideo to turn scripts into videos. Add stock footage and AI voiceovers.' },
+          { title: 'Thumbnails & Titles', content: 'Use Canva AI for thumbnails. Make titles curiosity-driven and keyword-rich.' },
+          { title: 'Monetization Strategy', content: 'Combine AdSense, affiliate marketing, sponsorships, and digital products.' },
+          { title: 'Scaling Your Channel', content: 'Post 3-5 times per week. Analyze what works. Reinvest earnings in better tools.' }
+        ]
+      },
+      {
+        id: 'ai-tools-students',
+        title: 'Best AI Tools for Students',
+        icon: '📚',
+        duration: '20 min read',
+        level: 'Beginner',
+        description: 'Essential AI tools every student should know to study smarter and save time.',
+        sections: [
+          { title: 'Note-Taking & Organization', content: 'Notion AI for notes, Otter.ai for lecture transcription, Grammarly for writing.' },
+          { title: 'Research & Writing', content: 'ChatGPT and Claude for research help, Perplexity for cited answers, Quillbot for paraphrasing.' },
+          { title: 'Study & Memorization', content: 'Use AI to create flashcards, practice problems, and explain complex concepts simply.' },
+          { title: 'Presentations', content: 'Gamma and Canva AI for creating beautiful presentations in minutes.' },
+          { title: 'Side Hustles for Students', content: 'Freelance writing, tutoring with AI, social media management - all doable part-time.' },
+          { title: 'Academic Integrity', content: 'Use AI as a learning tool, not a shortcut. Always understand and review AI outputs.' }
+        ]
+      },
+      {
+        id: 'ai-business',
+        title: 'Best AI Tools for Small Businesses',
+        icon: '🏢',
+        duration: '35 min read',
+        level: 'Intermediate',
+        description: 'Transform your small business operations with these essential AI tools.',
+        sections: [
+          { title: 'Marketing & Content', content: 'ChatGPT for copy, Canva AI for graphics, Buffer for scheduling, Jasper for campaigns.' },
+          { title: 'Customer Service', content: 'AI chatbots, automated email responses, FAQ generation, support ticket prioritization.' },
+          { title: 'Operations & Automation', content: 'Zapier for workflows, Notion AI for documentation, QuickBooks for accounting.' },
+          { title: 'Sales & Outreach', content: 'AI for lead generation, email personalization, CRM automation, proposal writing.' },
+          { title: 'Cost-Benefit Analysis', content: 'Most AI tools cost $20-100/month but save 10-20 hours. ROI is typically 10x+.' },
+          { title: 'Implementation Plan', content: 'Start with one tool, master it, measure results, then add more. Avoid tool overload.' }
+        ]
+      }
+    ];
+
+    // ==========================================
+    // STATE MANAGEMENT
+    // ==========================================
+    let currentPage = 'home';
+    let currentTool = null;
+    let bookmarkedTools = [];
+    let filteredTools = [...aiTools];
+    let displayedToolsCount = 12;
+    let viewMode = 'grid';
+    let currentQuickFilter = null;
+    let isDarkMode = false;
+
+    // Config for Element SDK
+    const defaultConfig = {
+      hero_title: 'Discover AI Tools That Help You Work Faster & Earn Online',
+      hero_subtitle: 'Explore powerful AI tools, learn how they work, and discover real ways to earn money using them. Perfect for students, freelancers, and entrepreneurs.',
+      primary_color: '#0ea5e9',
+      secondary_color: '#8b5cf6',
+      text_color: '#1e293b',
+      background_color: '#f8fafc',
+      surface_color: '#ffffff'
+    };
+
+    let config = { ...defaultConfig };
+
+    // ==========================================
+    // INITIALIZATION
+    // ==========================================
+    async function init() {
+      // Initialize Element SDK
+      if (window.elementSdk) {
+        window.elementSdk.init({
+          defaultConfig,
+          onConfigChange: async (newConfig) => {
+            config = { ...config, ...newConfig };
+            applyConfig();
+          },
+          mapToCapabilities: (cfg) => ({
+            recolorables: [
+              {
+                get: () => cfg.background_color || defaultConfig.background_color,
+                set: (value) => { cfg.background_color = value; window.elementSdk.setConfig({ background_color: value }); }
+              },
+              {
+                get: () => cfg.surface_color || defaultConfig.surface_color,
+                set: (value) => { cfg.surface_color = value; window.elementSdk.setConfig({ surface_color: value }); }
+              },
+              {
+                get: () => cfg.text_color || defaultConfig.text_color,
+                set: (value) => { cfg.text_color = value; window.elementSdk.setConfig({ text_color: value }); }
+              },
+              {
+                get: () => cfg.primary_color || defaultConfig.primary_color,
+                set: (value) => { cfg.primary_color = value; window.elementSdk.setConfig({ primary_color: value }); }
+              },
+              {
+                get: () => cfg.secondary_color || defaultConfig.secondary_color,
+                set: (value) => { cfg.secondary_color = value; window.elementSdk.setConfig({ secondary_color: value }); }
+              }
+            ],
+            borderables: [],
+            fontEditable: undefined,
+            fontSizeable: undefined
+          }),
+          mapToEditPanelValues: (cfg) => new Map([
+            ['hero_title', cfg.hero_title || defaultConfig.hero_title],
+            ['hero_subtitle', cfg.hero_subtitle || defaultConfig.hero_subtitle]
+          ])
+        });
+      }
+
+      // Initialize Data SDK
+      if (window.dataSdk) {
+        const initResult = await window.dataSdk.init({
+          onDataChanged: (data) => {
+            bookmarkedTools = data.filter(d => d.bookmarked).map(d => d.tool_id);
+            updateBookmarkCount();
+            if (currentPage === 'bookmarks') {
+              renderBookmarksPage();
+            }
+            // Update bookmark buttons on tool cards
+            document.querySelectorAll('[data-bookmark-btn]').forEach(btn => {
+              const toolId = btn.dataset.toolId;
+              const isBookmarked = bookmarkedTools.includes(toolId);
+              btn.innerHTML = isBookmarked ? '❤️' : '🤍';
+            });
+          }
+        });
+        if (!initResult.isOk) {
+          console.error('Failed to initialize Data SDK');
+        }
+      }
+
+      // Render initial content
+      renderCategoriesGrid();
+      renderFeaturedTools();
+      renderTrendingTools();
+      populateCategoryFilter();
+      populateCompareSelects();
+      renderSideHustles();
+      renderLearningContent();
+      applyConfig();
+    }
+
+    function applyConfig() {
+      const heroTitle = document.getElementById('hero-title');
+      const heroSubtitle = document.getElementById('hero-subtitle');
+      
+      if (heroTitle) {
+        const titleParts = (config.hero_title || defaultConfig.hero_title).split('&');
+        if (titleParts.length > 1) {
+          heroTitle.innerHTML = `<span class="gradient-text">${titleParts[0].trim()}</span><br><span class="text-slate-900 dark:text-white">${titleParts[1].trim()}</span>`;
+        } else {
+          heroTitle.innerHTML = `<span class="gradient-text">${config.hero_title || defaultConfig.hero_title}</span>`;
+        }
+      }
+      
+      if (heroSubtitle) {
+        heroSubtitle.textContent = config.hero_subtitle || defaultConfig.hero_subtitle;
+      }
+    }
+
+    // ==========================================
+    // NAVIGATION
+    // ==========================================
+    function navigateTo(page, toolId = null) {
+      // Hide all pages
+      document.querySelectorAll('.page-section').forEach(p => p.classList.add('hidden'));
+      
+      // Show target page
+      const targetPage = document.getElementById(`page-${page}`);
+      if (targetPage) {
+        targetPage.classList.remove('hidden');
+      }
+      
+      currentPage = page;
+      
+      // Handle specific page logic
+      if (page === 'directory') {
+        filterTools();
+      } else if (page === 'tool-detail' && toolId) {
+        currentTool = aiTools.find(t => t.id === toolId);
+        renderToolDetail();
+      } else if (page === 'bookmarks') {
+        renderBookmarksPage();
+      }
+      
+      // Scroll to top
+      document.getElementById('app').scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      menu.classList.toggle('hidden');
+    }
+
+    function toggleDarkMode() {
+      isDarkMode = !isDarkMode;
+      document.documentElement.classList.toggle('dark', isDarkMode);
+    }
+
+    // ==========================================
+    // RENDERING FUNCTIONS
+    // ==========================================
+    function renderCategoriesGrid() {
+      const grid = document.getElementById('categories-grid');
+      grid.innerHTML = categories.map(cat => `
+        <button onclick="navigateTo('directory'); setTimeout(() => { document.getElementById('category-filter').value = '${cat.id}'; filterTools(); }, 100)"
+          class="group p-4 rounded-2xl bg-white dark:bg-surface-800 border border-slate-200 dark:border-slate-700 hover:border-primary-500 dark:hover:border-primary-500 transition-all duration-300 card-hover text-left">
+          <div class="text-3xl mb-2">${cat.icon}</div>
+          <h3 class="font-heading font-semibold text-sm">${cat.name}</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">${aiTools.filter(t => t.category === cat.id).length} tools</p>
+        </button>
+      `).join('');
+    }
+
+    function renderToolCard(tool, showEarning = false) {
+      const isBookmarked = bookmarkedTools.includes(tool.id);
+      return `
+        <div class="group bg-white dark:bg-surface-800 rounded-2xl border border-slate-200 dark:border-slate-700 overflow-hidden card-hover">
+          <div class="p-6">
+            <div class="flex items-start justify-between mb-4">
+              <div class="text-4xl">${tool.icon}</div>
+              <button data-bookmark-btn data-tool-id="${tool.id}" onclick="event.stopPropagation(); toggleBookmark('${tool.id}')" 
+                class="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors text-xl">
+                ${isBookmarked ? '❤️' : '🤍'}
+              </button>
+            </div>
+            <h3 class="font-heading font-bold text-lg mb-2">${tool.name}</h3>
+            <p class="text-slate-600 dark:text-slate-400 text-sm mb-4 line-clamp-2">${tool.description}</p>
+            
+            <div class="flex flex-wrap gap-2 mb-4">
+              <span class="px-2 py-1 rounded-full text-xs font-medium ${
+                tool.pricing === 'free' ? 'bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400' :
+                tool.pricing === 'freemium' ? 'bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400' :
+                'bg-orange-100 dark:bg-orange-900/30 text-orange-600 dark:text-orange-400'
+              }">${tool.pricing.charAt(0).toUpperCase() + tool.pricing.slice(1)}</span>
+              <span class="px-2 py-1 rounded-full text-xs font-medium bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-400">
+                ${categories.find(c => c.id === tool.category)?.name || tool.category}
+              </span>
+            </div>
+            
+            ${tool.rating ? `
+              <div class="flex items-center gap-2 mb-4 text-sm text-slate-600 dark:text-slate-400">
+                <span class="text-yellow-500">⭐</span>
+                <span>${tool.rating}</span>
+                ${tool.users ? `<span class="text-slate-400">•</span><span>${tool.users} users</span>` : ''}
+              </div>
+            ` : ''}
+            
+            <div class="flex gap-2">
+              <button onclick="navigateTo('tool-detail', '${tool.id}')" 
+                class="flex-1 px-4 py-2 bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 rounded-xl text-sm font-medium transition-colors">
+                Learn More
+              </button>
+              <a href="${tool.website}" target="_blank" rel="noopener noreferrer"
+                class="px-4 py-2 bg-primary-500 hover:bg-primary-600 text-white rounded-xl text-sm font-medium transition-colors">
+                Try Tool
+              </a>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderFeaturedTools() {
+      const grid = document.getElementById('featured-tools-grid');
+      const featured = aiTools.filter(t => t.featured).slice(0, 4);
+      grid.innerHTML = featured.map(tool => renderToolCard(tool)).join('');
+    }
+
+    function renderTrendingTools() {
+      const grid = document.getElementById('trending-tools-grid');
+      const trending = aiTools.filter(t => t.trending).slice(0, 6);
+      grid.innerHTML = trending.map(tool => renderToolCard(tool)).join('');
+    }
+
+    function populateCategoryFilter() {
+      const select = document.getElementById('category-filter');
+      categories.forEach(cat => {
+        const option = document.createElement('option');
+        option.value = cat.id;
+        option.textContent = cat.name;
+        select.appendChild(option);
+      });
+    }
+
+    function populateCompareSelects() {
+      const selects = [document.getElementById('compare-tool-1'), document.getElementById('compare-tool-2')];
+      selects.forEach(select => {
+        aiTools.forEach(tool => {
+          const option = document.createElement('option');
+          option.value = tool.id;
+          option.textContent = tool.name;
+          select.appendChild(option);
+        });
+      });
+    }
+
+    // ==========================================
+    // DIRECTORY FUNCTIONS
+    // ==========================================
+    function filterTools() {
+      const searchTerm = document.getElementById('directory-search')?.value.toLowerCase() || '';
+      const categoryFilter = document.getElementById('category-filter')?.value || '';
+      const pricingFilter = document.getElementById('pricing-filter')?.value || '';
+      
+      filteredTools = aiTools.filter(tool => {
+        const matchesSearch = tool.name.toLowerCase().includes(searchTerm) || 
+                             tool.description.toLowerCase().includes(searchTerm);
+        const matchesCategory = !categoryFilter || tool.category === categoryFilter;
+        const matchesPricing = !pricingFilter || tool.pricing === pricingFilter;
+        
+        let matchesQuickFilter = true;
+        if (currentQuickFilter) {
+          switch(currentQuickFilter) {
+            case 'beginner': matchesQuickFilter = tool.beginner; break;
+            case 'freelancing': matchesQuickFilter = tool.freelancing; break;
+            case 'content': matchesQuickFilter = tool.content; break;
+            case 'automation': matchesQuickFilter = tool.automation || tool.category === 'automation'; break;
+            case 'free': matchesQuickFilter = tool.pricing === 'free' || tool.pricing === 'freemium'; break;
+          }
+        }
+        
+        return matchesSearch && matchesCategory && matchesPricing && matchesQuickFilter;
+      });
+      
+      displayedToolsCount = 12;
+      renderToolsGrid();
+    }
+
+    function setQuickFilter(filter) {
+      currentQuickFilter = currentQuickFilter === filter ? null : filter;
+      
+      // Update button states
+      document.querySelectorAll('.quick-filter').forEach(btn => {
+        btn.classList.remove('bg-primary-100', 'dark:bg-primary-900/30', 'text-primary-600', 'dark:text-primary-400');
+        btn.classList.add('bg-slate-100', 'dark:bg-slate-800');
+      });
+      
+      if (currentQuickFilter) {
+        event.target.classList.remove('bg-slate-100', 'dark:bg-slate-800');
+        event.target.classList.add('bg-primary-100', 'dark:bg-primary-900/30', 'text-primary-600', 'dark:text-primary-400');
+      }
+      
+      filterTools();
+    }
+
+    function renderToolsGrid() {
+      const grid = document.getElementById('tools-grid');
+      const count = document.getElementById('results-count');
+      
+      const toolsToShow = filteredTools.slice(0, displayedToolsCount);
+      count.textContent = `Showing ${toolsToShow.length} of ${filteredTools.length} tools`;
+      
+      grid.innerHTML = toolsToShow.map(tool => renderToolCard(tool)).join('');
+      
+      // Update load more button
+      const loadMoreBtn = document.getElementById('load-more-btn');
+      if (displayedToolsCount >= filteredTools.length) {
+        loadMoreBtn.classList.add('hidden');
+      } else {
+        loadMoreBtn.classList.remove('hidden');
+      }
+    }
+
+    function loadMoreTools() {
+      displayedToolsCount += 12;
+      renderToolsGrid();
+    }
+
+    function setViewMode(mode) {
+      viewMode = mode;
+      const grid = document.getElementById('tools-grid');
+      const gridBtn = document.getElementById('view-grid');
+      const listBtn = document.getElementById('view-list');
+      
+      if (mode === 'grid') {
+        grid.className = 'grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6';
+        gridBtn.className = 'p-2 rounded-lg bg-primary-100 dark:bg-primary-900/30 text-primary-600 dark:text-primary-400';
+        listBtn.className = 'p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500';
+      } else {
+        grid.className = 'grid gap-4';
+        listBtn.className = 'p-2 rounded-lg bg-primary-100 dark:bg-primary-900/30 text-primary-600 dark:text-primary-400';
+        gridBtn.className = 'p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500';
+      }
+    }
+
+    function handleHeroSearch(value) {
+      if (value.length > 0) {
+        document.getElementById('directory-search').value = value;
+        navigateTo('directory');
+        filterTools();
+      }
+    }
+
+    // ==========================================
+    // TOOL DETAIL PAGE
+    // ==========================================
+    function renderToolDetail() {
+      if (!currentTool) return;
+      
+      const content = document.getElementById('tool-detail-content');
+      const tool = currentTool;
+      const isBookmarked = bookmarkedTools.includes(tool.id);
+      
+      content.innerHTML = `
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+          <!-- Breadcrumb -->
+          <nav class="flex items-center gap-2 text-sm text-slate-600 dark:text-slate-400 mb-8">
+            <button onclick="navigateTo('home')" class="hover:text-primary-500">Home</button>
+            <span>/</span>
+            <button onclick="navigateTo('directory')" class="hover:text-primary-500">AI Tools</button>
+            <span>/</span>
+            <span class="text-slate-900 dark:text-white">${tool.name}</span>
+          </nav>
+          
+          <!-- Header -->
+          <div class="bg-white dark:bg-surface-800 rounded-3xl p-8 mb-8 border border-slate-200 dark:border-slate-700">
+            <div class="flex flex-col md:flex-row md:items-start gap-6">
+              <div class="text-6xl">${tool.icon}</div>
+              <div class="flex-1">
+                <div class="flex items-start justify-between">
+                  <div>
+                    <h1 class="font-heading text-3xl font-bold mb-2">${tool.name}</h1>
+                    <p class="text-slate-600 dark:text-slate-400 text-lg mb-4">${tool.description}</p>
+                  </div>
+                  <button onclick="toggleBookmark('${tool.id}')" 
+                    class="p-3 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors text-2xl"
+                    data-bookmark-btn data-tool-id="${tool.id}">
+                    ${isBookmarked ? '❤️' : '🤍'}
+                  </button>
+                </div>
+                
+                <div class="flex flex-wrap gap-3 mb-6">
+                  <span class="px-3 py-1.5 rounded-full text-sm font-medium ${
+                    tool.pricing === 'free' ? 'bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400' :
+                    tool.pricing === 'freemium' ? 'bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400' :
+                    'bg-orange-100 dark:bg-orange-900/30 text-orange-600 dark:text-orange-400'
+                  }">${tool.pricing.charAt(0).toUpperCase() + tool.pricing.slice(1)}</span>
+                  <span class="px-3 py-1.5 rounded-full text-sm font-medium bg-slate-100 dark:bg-slate-700">
+                    ${categories.find(c => c.id === tool.category)?.name || tool.category}
+                  </span>
+                  ${tool.rating ? `
+                    <span class="px-3 py-1.5 rounded-full text-sm font-medium bg-yellow-100 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-400">
+                      ⭐ ${tool.rating}
+                    </span>
+                  ` : ''}
+                  ${tool.users ? `
+                    <span class="px-3 py-1.5 rounded-full text-sm font-medium bg-slate-100 dark:bg-slate-700">
+                      👥 ${tool.users}
+                    </span>
+                  ` : ''}
+                </div>
+                
+                <div class="flex flex-wrap gap-3">
+                  <a href="${tool.website}" target="_blank" rel="noopener noreferrer"
+                    class="px-6 py-3 bg-primary-500 hover:bg-primary-600 text-white font-semibold rounded-xl transition-colors flex items-center gap-2">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+                    </svg>
+                    Try ${tool.name}
+                  </a>
+                  <button onclick="navigateTo('compare'); setTimeout(() => { document.getElementById('compare-tool-1').value = '${tool.id}'; }, 100)"
+                    class="px-6 py-3 bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 font-semibold rounded-xl transition-colors">
+                    Compare Tool
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Features -->
+          <div class="bg-white dark:bg-surface-800 rounded-2xl p-8 mb-8 border border-slate-200 dark:border-slate-700">
+            <h2 class="font-heading text-2xl font-bold mb-6 flex items-center gap-3">
+              <span class="text-2xl">✨</span> Key Features
+            </h2>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              ${tool.features.map(feature => `
+                <div class="flex items-center gap-3 p-4 rounded-xl bg-slate-50 dark:bg-slate-700/50">
+                  <span class="text-green-500 text-xl">✓</span>
+                  <span class="font-medium">${feature}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+          
+          <!-- How to Use -->
+          <div class="bg-white dark:bg-surface-800 rounded-2xl p-8 mb-8 border border-slate-200 dark:border-slate-700">
+            <h2 class="font-heading text-2xl font-bold mb-6 flex items-center gap-3">
+              <span class="text-2xl">📖</span> How to Use ${tool.name}
+            </h2>
+            <div class="space-y-4">
+              ${tool.howToUse.map((step, i) => `
+                <div class="flex gap-4">
+                  <div class="flex-shrink-0 w-10 h-10 rounded-full bg-primary-100 dark:bg-primary-900/30 text-primary-600 dark:text-primary-400 flex items-center justify-center font-bold">
+                    ${i + 1}
+                  </div>
+                  <div class="flex-1 pt-2">
+                    <p class="text-slate-700 dark:text-slate-300">${step}</p>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+          
+          <!-- Use Cases -->
+          <div class="bg-white dark:bg-surface-800 rounded-2xl p-8 mb-8 border border-slate-200 dark:border-slate-700">
+            <h2 class="font-heading text-2xl font-bold mb-6 flex items-center gap-3">
+              <span class="text-2xl">🎯</span> Use Cases
+            </h2>
+            <div class="flex flex-wrap gap-3">
+              ${tool.useCases.map(useCase => `
+                <span class="px-4 py-2 rounded-full bg-slate-100 dark:bg-slate-700 text-sm font-medium">
+                  ${useCase}
+                </span>
+              `).join('')}
+            </div>
+          </div>
+          
+          <!-- HOW TO EARN - Most Important Section -->
+          ${tool.earningMethods && tool.earningMethods.length > 0 ? `
+            <div class="bg-gradient-to-br from-green-50 to-emerald-50 dark:from-green-900/20 dark:to-emerald-900/20 rounded-2xl p-8 mb-8 border-2 border-green-200 dark:border-green-700">
+              <h2 class="font-heading text-2xl font-bold mb-2 flex items-center gap-3 text-green-700 dark:text-green-400">
+                <span class="text-2xl">💰</span> How to Earn Using ${tool.name}
+              </h2>
+              <p class="text-green-600 dark:text-green-500 mb-8">Real earning opportunities with step-by-step guides</p>
+              
+              <div class="space-y-8">
+                ${tool.earningMethods.map((method, i) => `
+                  <div class="bg-white dark:bg-surface-800 rounded-xl p-6 shadow-lg">
+                    <div class="flex items-start justify-between mb-4">
+                      <h3 class="font-heading text-xl font-bold">Method ${i + 1}: ${method.title}</h3>
+                      <span class="px-3 py-1 rounded-full text-sm font-bold bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400">
+                        ${method.potential}
+                      </span>
+                    </div>
+                    
+                    <div class="space-y-3">
+                      ${method.steps.map((step, j) => `
+                        <div class="flex gap-3">
+                          <div class="flex-shrink-0 w-6 h-6 rounded-full bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400 flex items-center justify-center text-xs font-bold">
+                            ${j + 1}
+                          </div>
+                          <p class="text-slate-700 dark:text-slate-300">${step}</p>
+                        </div>
+                      `).join('')}
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+              
+              <div class="mt-8 p-4 rounded-xl bg-white/50 dark:bg-slate-800/50">
+                <p class="text-sm text-green-700 dark:text-green-400 font-medium">
+                  💡 Pro Tip: Start with one earning method, master it, then expand. Consistency beats perfection!
+                </p>
+              </div>
+            </div>
+          ` : ''}
+          
+          <!-- Related Tools -->
+          <div class="mt-12">
+            <h2 class="font-heading text-2xl font-bold mb-6">Similar Tools</h2>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              ${aiTools.filter(t => t.category === tool.category && t.id !== tool.id).slice(0, 3).map(t => renderToolCard(t)).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // ==========================================
+    // COMPARISON PAGE
+    // ==========================================
+    function setComparison(tool1Id, tool2Id) {
+      document.getElementById('compare-tool-1').value = tool1Id;
+      document.getElementById('compare-tool-2').value = tool2Id;
+      updateComparison();
+    }
+
+    function updateComparison() {
+      const tool1Id = document.getElementById('compare-tool-1').value;
+      const tool2Id = document.getElementById('compare-tool-2').value;
+      
+      const table = document.getElementById('comparison-table');
+      const empty = document.getElementById('comparison-empty');
+      
+      if (!tool1Id || !tool2Id) {
+        table.classList.add('hidden');
+        empty.classList.remove('hidden');
+        return;
+      }
+      
+      const tool1 = aiTools.find(t => t.id === tool1Id);
+      const tool2 = aiTools.find(t => t.id === tool2Id);
+      
+      if (!tool1 || !tool2) return;
+      
+      empty.classList.add('hidden');
+      table.classList.remove('hidden');
+      
+      table.innerHTML = `
+        <div class="bg-white dark:bg-surface-800 rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700">
+          <!-- Header -->
+          <div class="grid grid-cols-3 bg-slate-50 dark:bg-slate-700/50">
+            <div class="p-6 font-heading font-bold text-lg">Feature</div>
+            <div class="p-6 text-center border-l border-slate-200 dark:border-slate-600">
+              <div class="text-4xl mb-2">${tool1.icon}</div>
+              <div class="font-heading font-bold">${tool1.name}</div>
+            </div>
+            <div class="p-6 text-center border-l border-slate-200 dark:border-slate-600">
+              <div class="text-4xl mb-2">${tool2.icon}</div>
+              <div class="font-heading font-bold">${tool2.name}</div>
+            </div>
+          </div>
+          
+          <!-- Pricing -->
+          <div class="grid grid-cols-3 border-t border-slate-200 dark:border-slate-700">
+            <div class="p-4 font-medium">Pricing</div>
+            <div class="p-4 text-center border-l border-slate-200 dark:border-slate-700">
+              <span class="px-3 py-1 rounded-full text-sm ${
+                tool1.pricing === 'free' ? 'bg-green-100 text-green-700' :
+                tool1.pricing === 'freemium' ? 'bg-blue-100 text-blue-700' :
+                'bg-orange-100 text-orange-700'
+              }">${tool1.pricing}</span>
+            </div>
+            <div class="p-4 text-center border-l border-slate-200 dark:border-slate-700">
+              <span class="px-3 py-1 rounded-full text-sm ${
+                tool2.pricing === 'free' ? 'bg-green-100 text-green-700' :
+                tool2.pricing === 'freemium' ? 'bg-blue-100 text-blue-700' :
+                'bg-orange-100 text-orange-700'
+              }">${tool2.pricing}</span>
+            </div>
+          </div>
+          
+          <!-- Rating -->
+          <div class="grid grid-cols-3 border-t border-slate-200 dark:border-slate-700">
+            <div class="p-4 font-medium">Rating</div>
+            <div class="p-4 text-center border-l border-slate-200 dark:border-slate-700">⭐ ${tool1.rating || 'N/A'}</div>
+            <div class="p-4 text-center border-l border-slate-200 dark:border-slate-700">⭐ ${tool2.rating || 'N/A'}</div>
+          </div>
+          
+          <!-- Users -->
+          <div class="grid grid-cols-3 border-t border-slate-200 dark:border-slate-700">
+            <div class="p-4 font-medium">Users</div>
+            <div class="p-4 text-center border-l border-slate-200 dark:border-slate-700">${tool1.users || 'N/A'}</div>
+            <div class="p-4 text-center border-l border-slate-200 dark:border-slate-700">${tool2.users || 'N/A'}</div>
+          </div>
+          
+          <!-- Beginner Friendly -->
+          <div class="grid grid-cols-3 border-t border-slate-200 dark:border-slate-700">
+            <div class="p-4 font-medium">Beginner Friendly</div>
+            <div class="p-4 text-center border-l border-slate-200 dark:border-slate-700">${tool1.beginner ? '✅ Yes' : '❌ No'}</div>
+            <div class="p-4 text-center border-l border-slate-200 dark:border-slate-700">${tool2.beginner ? '✅ Yes' : '❌ No'}</div>
+          </div>
+          
+          <!-- Good for Freelancing -->
+          <div class="grid grid-cols-3 border-t border-slate-200 dark:border-slate-700">
+            <div class="p-4 font-medium">Good for Freelancing</div>
+            <div class="p-4 text-center border-l border-slate-200 dark:border-slate-700">${tool1.freelancing ? '✅ Yes' : '❌ No'}</div>
+            <div class="p-4 text-center border-l border-slate-200 dark:border-slate-700">${tool2.freelancing ? '✅ Yes' : '❌ No'}</div>
+          </div>
+          
+          <!-- Features -->
+          <div class="grid grid-cols-3 border-t border-slate-200 dark:border-slate-700">
+            <div class="p-4 font-medium">Key Features</div>
+            <div class="p-4 border-l border-slate-200 dark:border-slate-700">
+              <ul class="text-sm space-y-1">
+                ${tool1.features.slice(0, 5).map(f => `<li>• ${f}</li>`).join('')}
+              </ul>
+            </div>
+            <div class="p-4 border-l border-slate-200 dark:border-slate-700">
+              <ul class="text-sm space-y-1">
+                ${tool2.features.slice(0, 5).map(f => `<li>• ${f}</li>`).join('')}
+              </ul>
+            </div>
+          </div>
+          
+          <!-- Try Tool Buttons -->
+          <div class="grid grid-cols-3 border-t border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-700/50">
+            <div class="p-4"></div>
+            <div class="p-4 text-center border-l border-slate-200 dark:border-slate-600">
+              <a href="${tool1.website}" target="_blank" rel="noopener noreferrer"
+                class="inline-block px-6 py-2 bg-primary-500 hover:bg-primary-600 text-white rounded-xl font-medium transition-colors">
+                Try ${tool1.name}
+              </a>
+            </div>
+            <div class="p-4 text-center border-l border-slate-200 dark:border-slate-600">
+              <a href="${tool2.website}" target="_blank" rel="noopener noreferrer"
+                class="inline-block px-6 py-2 bg-primary-500 hover:bg-primary-600 text-white rounded-xl font-medium transition-colors">
+                Try ${tool2.name}
+              </a>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // ==========================================
+    // SIDE HUSTLES PAGE
+    // ==========================================
+    function renderSideHustles() {
+      const grid = document.getElementById('hustles-grid');
+      
+      grid.innerHTML = sideHustles.map(hustle => `
+        <div class="bg-white dark:bg-surface-800 rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700">
+          <div class="p-8">
+            <div class="flex items-start gap-4 mb-6">
+              <div class="text-5xl">${hustle.icon}</div>
+              <div class="flex-1">
+                <h2 class="font-heading text-2xl font-bold mb-2">${hustle.title}</h2>
+                <div class="flex flex-wrap gap-3">
+                  <span class="px-3 py-1 rounded-full text-sm font-bold bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400">
+                    ${hustle.potential}
+                  </span>
+                  <span class="px-3 py-1 rounded-full text-sm font-medium bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400">
+                    ${hustle.difficulty}
+                  </span>
+                </div>
+              </div>
+            </div>
+            
+            <p class="text-slate-600 dark:text-slate-400 mb-6">${hustle.description}</p>
+            
+            <div class="mb-6">
+              <h3 class="font-heading font-bold mb-3">Recommended Tools:</h3>
+              <div class="flex flex-wrap gap-2">
+                ${hustle.tools.map(tool => {
+                  const toolData = aiTools.find(t => t.name === tool);
+                  return `
+                    <button onclick="${toolData ? `navigateTo('tool-detail', '${toolData.id}')` : ''}" 
+                      class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-sm font-medium transition-colors">
+                      ${tool}
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+            
+            <div class="mb-6">
+              <h3 class="font-heading font-bold mb-3">Step-by-Step Guide:</h3>
+              <div class="space-y-3">
+                ${hustle.steps.map((step, i) => `
+                  <div class="flex gap-3">
+                    <div class="flex-shrink-0 w-6 h-6 rounded-full bg-primary-100 dark:bg-primary-900/30 text-primary-600 dark:text-primary-400 flex items-center justify-center text-xs font-bold">
+                      ${i + 1}
+                    </div>
+                    <p class="text-slate-700 dark:text-slate-300">${step}</p>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+            
+            <div class="mb-6">
+              <h3 class="font-heading font-bold mb-3">Best Platforms:</h3>
+              <div class="flex flex-wrap gap-2">
+                ${hustle.platforms.map(platform => `
+                  <span class="px-3 py-1.5 rounded-lg bg-accent-100 dark:bg-accent-900/30 text-accent-700 dark:text-accent-400 text-sm font-medium">
+                    ${platform}
+                  </span>
+                `).join('')}
+              </div>
+            </div>
+            
+            <div class="bg-slate-50 dark:bg-slate-700/50 rounded-xl p-4">
+              <h3 class="font-heading font-bold mb-2">💡 Pro Tips:</h3>
+              <ul class="text-sm text-slate-600 dark:text-slate-400 space-y-1">
+                ${hustle.tips.map(tip => `<li>• ${tip}</li>`).join('')}
+              </ul>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // ==========================================
+    // LEARNING HUB PAGE
+    // ==========================================
+    function renderLearningContent() {
+      const content = document.getElementById('learning-content');
+      
+      content.innerHTML = `
+        <div class="grid lg:grid-cols-2 gap-8">
+          ${learningGuides.map(guide => `
+            <div class="bg-white dark:bg-surface-800 rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700 card-hover">
+              <div class="p-8">
+                <div class="flex items-start gap-4 mb-4">
+                  <div class="text-4xl">${guide.icon}</div>
+                  <div>
+                    <h2 class="font-heading text-xl font-bold mb-2">${guide.title}</h2>
+                    <div class="flex gap-2 text-sm">
+                      <span class="text-slate-500">⏱️ ${guide.duration}</span>
+                      <span class="text-slate-400">•</span>
+                      <span class="text-slate-500">📊 ${guide.level}</span>
+                    </div>
+                  </div>
+                </div>
+                
+                <p class="text-slate-600 dark:text-slate-400 mb-6">${guide.description}</p>
+                
+                <div class="space-y-4">
+                  ${guide.sections.slice(0, 3).map((section, i) => `
+                    <details class="group">
+                      <summary class="flex items-center gap-3 cursor-pointer p-3 rounded-xl bg-slate-50 dark:bg-slate-700/50 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors">
+                        <span class="w-6 h-6 rounded-full bg-primary-100 dark:bg-primary-900/30 text-primary-600 dark:text-primary-400 flex items-center justify-center text-xs font-bold">
+                          ${i + 1}
+                        </span>
+                        <span class="font-medium flex-1">${section.title}</span>
+                        <svg class="w-5 h-5 text-slate-400 group-open:rotate-180 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                      </summary>
+                      <div class="p-4 text-sm text-slate-600 dark:text-slate-400">
+                        ${section.content}
+                      </div>
+                    </details>
+                  `).join('')}
+                  
+                  ${guide.sections.length > 3 ? `
+                    <p class="text-sm text-slate-500 text-center">+ ${guide.sections.length - 3} more sections</p>
+                  ` : ''}
+                </div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+        
+        <!-- Quick Tips Section -->
+        <div class="mt-12 bg-gradient-to-r from-primary-500 to-accent-500 rounded-2xl p-8 text-white">
+          <h2 class="font-heading text-2xl font-bold mb-6 text-center">🚀 Quick Start Tips</h2>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="bg-white/10 backdrop-blur-sm rounded-xl p-4">
+              <div class="text-2xl mb-2">1️⃣</div>
+              <h3 class="font-bold mb-1">Pick One Tool</h3>
+              <p class="text-sm text-white/80">Start with one AI tool and master it before moving on</p>
+            </div>
+            <div class="bg-white/10 backdrop-blur-sm rounded-xl p-4">
+              <div class="text-2xl mb-2">2️⃣</div>
+              <h3 class="font-bold mb-1">Build Portfolio</h3>
+              <p class="text-sm text-white/80">Create 5-10 sample projects to showcase your skills</p>
+            </div>
+            <div class="bg-white/10 backdrop-blur-sm rounded-xl p-4">
+              <div class="text-2xl mb-2">3️⃣</div>
+              <h3 class="font-bold mb-1">Start Small</h3>
+              <p class="text-sm text-white/80">Take small projects first to build reviews and confidence</p>
+            </div>
+            <div class="bg-white/10 backdrop-blur-sm rounded-xl p-4">
+              <div class="text-2xl mb-2">4️⃣</div>
+              <h3 class="font-bold mb-1">Stay Consistent</h3>
+              <p class="text-sm text-white/80">Dedicate regular time each day to learning and earning</p>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // ==========================================
+    // BOOKMARK FUNCTIONS
+    // ==========================================
+    async function toggleBookmark(toolId) {
+      if (!window.dataSdk) {
+        // Fallback if Data SDK not available
+        if (bookmarkedTools.includes(toolId)) {
+          bookmarkedTools = bookmarkedTools.filter(id => id !== toolId);
+        } else {
+          bookmarkedTools.push(toolId);
+        }
+        updateBookmarkUI(toolId);
+        updateBookmarkCount();
+        return;
+      }
+      
+      const isCurrentlyBookmarked = bookmarkedTools.includes(toolId);
+      
+      if (isCurrentlyBookmarked) {
+        // Find and delete the bookmark
+        const existingBookmarks = await findBookmarkByToolId(toolId);
+        if (existingBookmarks) {
+          const result = await window.dataSdk.delete(existingBookmarks);
+          if (!result.isOk) {
+            console.error('Failed to remove bookmark');
+          }
+        }
+      } else {
+        // Check limit before creating
+        if (bookmarkedTools.length >= 999) {
+          showToast('Maximum bookmarks reached (999). Please remove some bookmarks first.');
+          return;
+        }
+        
+        const result = await window.dataSdk.create({
+          tool_id: toolId,
+          bookmarked: true,
+          created_at: new Date().toISOString()
+        });
+        
+        if (!result.isOk) {
+          console.error('Failed to add bookmark');
+        }
+      }
+    }
+
+    async function findBookmarkByToolId(toolId) {
+      // This will be populated by onDataChanged
+      // We need to track the full data objects
+      return window._bookmarkData?.find(d => d.tool_id === toolId);
+    }
+
+    function updateBookmarkUI(toolId) {
+      const buttons = document.querySelectorAll(`[data-bookmark-btn][data-tool-id="${toolId}"]`);
+      const isBookmarked = bookmarkedTools.includes(toolId);
+      buttons.forEach(btn => {
+        btn.innerHTML = isBookmarked ? '❤️' : '🤍';
+      });
+    }
+
+    function updateBookmarkCount() {
+      const countEl = document.getElementById('bookmark-count');
+      if (countEl) {
+        countEl.textContent = bookmarkedTools.length;
+      }
+    }
+
+    function renderBookmarksPage() {
+      const grid = document.getElementById('bookmarks-grid');
+      const empty = document.getElementById('bookmarks-empty');
+      
+      if (bookmarkedTools.length === 0) {
+        grid.classList.add('hidden');
+        empty.classList.remove('hidden');
+        return;
+      }
+      
+      grid.classList.remove('hidden');
+      empty.classList.add('hidden');
+      
+      const bookmarkedToolsData = aiTools.filter(t => bookmarkedTools.includes(t.id));
+      grid.innerHTML = bookmarkedToolsData.map(tool => renderToolCard(tool)).join('');
+    }
+
+    function showToast(message) {
+      const toast = document.createElement('div');
+      toast.className = 'fixed bottom-4 right-4 bg-slate-800 text-white px-6 py-3 rounded-xl shadow-lg z-50 animate-pulse';
+      toast.textContent = message;
+      document.body.appendChild(toast);
+      setTimeout(() => toast.remove(), 3000);
+    }
+
+    // Store full bookmark data for deletion
+    if (window.dataSdk) {
+      const originalHandler = {
+        onDataChanged: (data) => {
+          window._bookmarkData = data;
+          bookmarkedTools = data.filter(d => d.bookmarked).map(d => d.tool_id);
+          updateBookmarkCount();
+          if (currentPage === 'bookmarks') {
+            renderBookmarksPage();
+          }
+          document.querySelectorAll('[data-bookmark-btn]').forEach(btn => {
+            const toolId = btn.dataset.toolId;
+            const isBookmarked = bookmarkedTools.includes(toolId);
+            btn.innerHTML = isBookmarked ? '❤️' : '🤍';
+          });
+        }
+      };
+    }
+
+    // Initialize on load
+    init();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9d7a707b11b0f82b',t:'MTc3MjcyNzUzNi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
